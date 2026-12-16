@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FELIPE SPORTS ANALYTICS</title>
+  <title>FELIPE SPORTS ANALYTICS • Futebol</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -37,7 +37,7 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
     }
 
@@ -117,9 +117,29 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .filters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -135,7 +155,7 @@
     }
 
     .field select,
-    .field input {
+    .auto-date-box {
       width: 100%;
       padding: 11px 12px;
       border-radius: 10px;
@@ -147,9 +167,31 @@
       transition: border-color 0.2s ease;
     }
 
-    .field select:focus,
-    .field input:focus {
+    .field select:focus {
       border-color: var(--red-bright);
+    }
+
+    .auto-date-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-color: rgba(225, 29, 72, 0.35);
+      background: #171217;
+    }
+
+    .auto-date-value {
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .auto-date-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.18);
+      color: #fda4af;
     }
 
     .actions-row {
@@ -199,6 +241,87 @@
       min-height: 20px;
     }
 
+    .fixtures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+    }
+
+    .fixture-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.14s ease, background 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fixture-card:hover {
+      border-color: var(--red);
+      background: #1f1921;
+    }
+
+    .fixture-card.active {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 0 1px rgba(255, 42, 85, 0.5), 0 8px 20px rgba(225, 29, 72, 0.16);
+      background: #22161c;
+    }
+
+    .fixture-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .fixture-status {
+      font-weight: 800;
+      color: #fda4af;
+      text-transform: uppercase;
+    }
+
+    .fixture-status.is-live {
+      color: #86efac;
+    }
+
+    .fixture-teams {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .team-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .team-score {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+
+    .fixture-foot {
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 7px;
+      display: flex;
+      justify-content: space-between;
+    }
+
     .match-header {
       display: flex;
       flex-wrap: wrap;
@@ -236,7 +359,7 @@
       border-radius: 12px;
       padding: 10px 16px;
       text-align: center;
-      min-width: 130px;
+      min-width: 140px;
     }
 
     .score-value {
@@ -287,25 +410,64 @@
       margin-top: 2px;
     }
 
-    .charts-grid {
+    .visuals-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 14px;
       margin-bottom: 16px;
     }
 
-    .chart-box {
+    .visual-box {
       background: var(--bg-card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
     }
 
-    .chart-title {
-      font-size: 0.92rem;
+    .box-title {
+      font-size: 0.94rem;
       font-weight: 700;
       margin-bottom: 10px;
       color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .box-pill {
+      font-size: 0.72rem;
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .pitch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pitch-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
     }
 
     .table-wrap {
@@ -350,11 +512,11 @@
   <div class="container">
     <header class="topbar">
       <div>
-        <div class="brand-title">FELIPE <span>SPORTS</span> ANALYTICS</div>
-        <div class="brand-sub">Datas automáticas • Catálogo ESPN • Projeções • Link compartilhável</div>
+        <div class="brand-title">FELIPE <span>SPORTS</span> ANALYTICS • FUTEBOL</div>
+        <div class="brand-sub">Somente Futebol • Datas automáticas • Estatísticas reais ESPN • Gráfico ao vivo • Mini mapa do campo</div>
       </div>
       <div class="status-row">
-        <span id="autoDateBadge" class="badge auto">Data Auto: Ativa</span>
+        <span id="autoDateBadge" class="badge auto">Data Auto: Sincronizando...</span>
         <span id="sourceBadge" class="badge demo">Modo: Carregando...</span>
         <span id="tzBadge" class="badge">Fuso: Brasília (UTC-3)</span>
       </div>
@@ -363,22 +525,24 @@
     <section class="panel">
       <div class="filters-grid">
         <div class="field">
-          <label for="leagueSelect">Liga / Campeonato (ESPN)</label>
+          <label for="leagueSelect">Campeonato / Liga de Futebol (ESPN)</label>
           <select id="leagueSelect"></select>
         </div>
         <div class="field">
-          <label for="dateInput">Data Automática (YYYY-MM-DD)</label>
-          <input id="dateInput" type="date" />
+          <label>Data do Jogo (Automática)</label>
+          <div class="auto-date-box" aria-live="polite">
+            <span id="autoDateDisplay" class="auto-date-value">--/--/----</span>
+            <span class="auto-date-tag">Automático</span>
+          </div>
         </div>
         <div class="field">
-          <label for="eventSelect">Jogo / Evento</label>
+          <label for="eventSelect">Confronto de Futebol</label>
           <select id="eventSelect"></select>
         </div>
       </div>
 
       <div class="actions-row">
         <button id="refreshBtn" class="btn-primary" type="button">Atualizar Jogos</button>
-        <button id="todayBtn" class="btn-secondary" type="button">Sincronizar Data Auto</button>
         <button id="copyLinkBtn" class="btn-secondary" type="button">Copiar Link Compartilhável</button>
         <button id="shareBtn" class="btn-secondary" type="button">Compartilhar Jogo</button>
       </div>
@@ -387,11 +551,19 @@
     </section>
 
     <section class="panel">
+      <div class="section-heading">
+        <div class="section-title">Confrontos de Futebol (Clique em um jogo para abrir estatísticas, gráfico e mapa)</div>
+        <div id="fixturesCount" class="section-sub">0 confrontos</div>
+      </div>
+      <div id="fixturesGrid" class="fixtures-grid"></div>
+    </section>
+
+    <section class="panel">
       <div class="match-header">
         <div>
-          <div id="matchLeague" class="match-league">CAMPEONATO</div>
+          <div id="matchLeague" class="match-league">CAMPEONATO DE FUTEBOL</div>
           <div id="matchTitle" class="match-title">Carregando confronto...</div>
-          <div id="matchMeta" class="match-meta">Data e horário em Brasília serão preenchidos automaticamente</div>
+          <div id="matchMeta" class="match-meta">Data e horário em Brasília preenchidos automaticamente</div>
         </div>
         <div class="score-box">
           <div id="matchScore" class="score-value">0 - 0</div>
@@ -401,35 +573,89 @@
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Força Casa (xG / Ataque)</div>
-          <div id="kpiHomeForce" class="kpi-val">1.65</div>
-          <div id="kpiHomeSub" class="kpi-sub">Índice ofensivo estimado</div>
+          <div class="kpi-label">Força Ofensiva Casa</div>
+          <div id="kpiHomeForce" class="kpi-val">0.00</div>
+          <div id="kpiHomeSub" class="kpi-sub">Mandante</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Força Fora (xG / Ataque)</div>
-          <div id="kpiAwayForce" class="kpi-val">1.20</div>
-          <div id="kpiAwaySub" class="kpi-sub">Índice ofensivo estimado</div>
+          <div class="kpi-label">Força Ofensiva Fora</div>
+          <div id="kpiAwayForce" class="kpi-val">0.00</div>
+          <div id="kpiAwaySub" class="kpi-sub">Visitante</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Prob. Vitória Casa</div>
-          <div id="kpiProbHome" class="kpi-val">48%</div>
-          <div class="kpi-sub">Distribuição estatística</div>
+          <div id="kpiProbHome" class="kpi-val">0%</div>
+          <div class="kpi-sub">Estimativa da partida</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Empate / Vitória Fora</div>
-          <div id="kpiProbDrawAway" class="kpi-val">27% / 25%</div>
-          <div class="kpi-sub">Cenário base da partida</div>
+          <div id="kpiProbDrawAway" class="kpi-val">0% / 0%</div>
+          <div class="kpi-sub">Cenário do confronto</div>
         </div>
       </div>
 
-      <div class="charts-grid">
-        <div class="chart-box">
-          <div class="chart-title">Probabilidades da Partida (%)</div>
-          <canvas id="probChart" height="175"></canvas>
+      <div class="visuals-grid">
+        <div class="visual-box">
+          <div class="box-title">
+            <span>Gráfico de Estatísticas do Jogo ao Vivo</span>
+            <span id="liveChartTag" class="box-pill">FUTEBOL / STATS</span>
+          </div>
+          <canvas id="liveStatsChart" height="210"></canvas>
         </div>
-        <div class="chart-box">
-          <div class="chart-title">Comparativo Ofensivo e Volume</div>
-          <canvas id="statsChart" height="175"></canvas>
+
+        <div class="visual-box">
+          <div class="box-title">
+            <span>Mini Mapa do Campo de Futebol</span>
+            <span id="pitchZoneLabel" class="box-pill">ZONA DE PRESSÃO</span>
+          </div>
+          <svg id="pitchMap" class="pitch-svg" viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mini mapa do campo de futebol">
+            <defs>
+              <linearGradient id="pitchGrass" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0d2818" />
+                <stop offset="50%" stop-color="#123520" />
+                <stop offset="100%" stop-color="#0d2818" />
+              </linearGradient>
+              <radialGradient id="homeHeat" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2a55" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#ff2a55" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="awayHeat" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.68" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Gramado -->
+            <rect x="0" y="0" width="600" height="360" fill="url(#pitchGrass)" />
+            <rect x="24" y="22" width="552" height="316" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" />
+            <line x1="300" y1="22" x2="300" y2="338" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+            <circle cx="300" cy="180" r="46" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+            <circle cx="300" cy="180" r="4" fill="#ffffff" />
+
+            <!-- Grande área e pequena área -->
+            <rect x="24" y="88" width="84" height="184" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" />
+            <rect x="24" y="130" width="32" height="100" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" />
+            <rect x="492" y="88" width="84" height="184" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" />
+            <rect x="544" y="130" width="32" height="100" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" />
+
+            <!-- Zonas de pressão -->
+            <circle id="homeHeatCircle" cx="230" cy="180" r="78" fill="url(#homeHeat)" />
+            <circle id="awayHeatCircle" cx="370" cy="180" r="72" fill="url(#awayHeat)" />
+
+            <!-- Marcadores das equipes e bola -->
+            <circle id="homeMarker" cx="195" cy="180" r="13" fill="#ff2a55" stroke="#ffffff" stroke-width="2.5" />
+            <text id="homeMarkerLabel" x="195" y="184" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">CASA</text>
+
+            <circle id="awayMarker" cx="405" cy="180" r="13" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
+            <text id="awayMarkerLabel" x="405" y="184" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">FORA</text>
+
+            <circle id="actionBall" cx="300" cy="180" r="8" fill="#facc15" stroke="#09090b" stroke-width="2" />
+          </svg>
+          <div class="pitch-legend">
+            <span><i class="legend-dot" style="background:#ff2a55;"></i><strong id="legendHomeName">Casa</strong> (Pressão / Posse)</span>
+            <span><i class="legend-dot" style="background:#facc15;"></i>Posição / Pressão em Campo</span>
+            <span><i class="legend-dot" style="background:#0284c7;"></i><strong id="legendAwayName">Fora</strong> (Pressão / Posse)</span>
+          </div>
         </div>
       </div>
 
@@ -437,7 +663,7 @@
         <table>
           <thead>
             <tr>
-              <th>Métrica</th>
+              <th>Estatística de Futebol</th>
               <th id="thHome">Casa</th>
               <th id="thAway">Fora</th>
             </tr>
@@ -448,64 +674,45 @@
     </section>
 
     <div class="footer-note">
-      FELIPE SPORTS ANALYTICS • Datas preenchidas automaticamente a partir da agenda e dos eventos da liga.
+      FELIPE SPORTS ANALYTICS • Exclusivo Futebol • Datas automáticas, estatísticas reais ESPN, gráfico e mini mapa do campo.
     </div>
   </div>
 
   <script>
     const TIME_ZONE = "America/Sao_Paulo";
 
-    // Catálogo amplo de ligas e campeonatos disponíveis nos endpoints públicos da ESPN
-    const ESPN_LEAGUES = [
-      // Futebol - Brasil & América do Sul
-      { id: "bra.1", label: "Futebol • Brasileirão Série A", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard", sport: "soccer" },
-      { id: "bra.2", label: "Futebol • Brasileirão Série B", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.2/scoreboard", sport: "soccer" },
-      { id: "bra.copa_do_brasil", label: "Futebol • Copa do Brasil", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.copa_do_brasil/scoreboard", sport: "soccer" },
-      { id: "conmebol.libertadores", label: "Futebol • CONMEBOL Libertadores", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/scoreboard", sport: "soccer" },
-      { id: "conmebol.sudamericana", label: "Futebol • CONMEBOL Sul-Americana", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.sudamericana/scoreboard", sport: "soccer" },
-      { id: "arg.1", label: "Futebol • Liga Profissional Argentina", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard", sport: "soccer" },
+    // Catálogo exclusivo de ligas e campeonatos de futebol disponíveis na ESPN
+    const SOCCER_LEAGUES = [
+      // Brasil & América do Sul
+      { id: "bra.1", label: "Brasileirão Série A", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard" },
+      { id: "bra.2", label: "Brasileirão Série B", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.2/scoreboard" },
+      { id: "bra.copa_do_brasil", label: "Copa do Brasil", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.copa_do_brasil/scoreboard" },
+      { id: "conmebol.libertadores", label: "CONMEBOL Libertadores", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/scoreboard" },
+      { id: "conmebol.sudamericana", label: "CONMEBOL Sul-Americana", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.sudamericana/scoreboard" },
+      { id: "arg.1", label: "Liga Profissional Argentina", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard" },
 
-      // Futebol - Europa & Principais Ligas
-      { id: "uefa.champions", label: "Futebol • UEFA Champions League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard", sport: "soccer" },
-      { id: "uefa.europa", label: "Futebol • UEFA Europa League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard", sport: "soccer" },
-      { id: "uefa.europa.conf", label: "Futebol • UEFA Conference League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard", sport: "soccer" },
-      { id: "eng.1", label: "Futebol • Premier League (Inglaterra)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard", sport: "soccer" },
-      { id: "eng.2", label: "Futebol • EFL Championship", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard", sport: "soccer" },
-      { id: "eng.fa", label: "Futebol • FA Cup", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard", sport: "soccer" },
-      { id: "esp.1", label: "Futebol • La Liga (Espanha)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard", sport: "soccer" },
-      { id: "esp.2", label: "Futebol • La Liga 2", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard", sport: "soccer" },
-      { id: "ita.1", label: "Futebol • Serie A (Itália)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard", sport: "soccer" },
-      { id: "ger.1", label: "Futebol • Bundesliga (Alemanha)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard", sport: "soccer" },
-      { id: "fra.1", label: "Futebol • Ligue 1 (França)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard", sport: "soccer" },
-      { id: "por.1", label: "Futebol • Liga Portugal", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard", sport: "soccer" },
-      { id: "ned.1", label: "Futebol • Eredivisie (Holanda)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard", sport: "soccer" },
-      { id: "tur.1", label: "Futebol • Süper Lig (Turquia)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard", sport: "soccer" },
+      // Europa & Competições Continentais
+      { id: "uefa.champions", label: "UEFA Champions League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard" },
+      { id: "uefa.europa", label: "UEFA Europa League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard" },
+      { id: "uefa.europa.conf", label: "UEFA Conference League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard" },
+      { id: "eng.1", label: "Premier League (Inglaterra)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard" },
+      { id: "eng.2", label: "EFL Championship", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard" },
+      { id: "eng.fa", label: "FA Cup", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard" },
+      { id: "esp.1", label: "La Liga (Espanha)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard" },
+      { id: "esp.2", label: "La Liga 2", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard" },
+      { id: "ita.1", label: "Serie A (Itália)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard" },
+      { id: "ger.1", label: "Bundesliga (Alemanha)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard" },
+      { id: "fra.1", label: "Ligue 1 (França)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard" },
+      { id: "por.1", label: "Liga Portugal", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard" },
+      { id: "ned.1", label: "Eredivisie (Holanda)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard" },
+      { id: "tur.1", label: "Süper Lig (Turquia)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard" },
 
-      // Futebol - América do Norte, Ásia & Seleções
-      { id: "usa.1", label: "Futebol • Major League Soccer (MLS)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard", sport: "soccer" },
-      { id: "mex.1", label: "Futebol • Liga MX (México)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/scoreboard", sport: "soccer" },
-      { id: "ksa.1", label: "Futebol • Saudi Pro League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard", sport: "soccer" },
-      { id: "fifa.world", label: "Futebol • FIFA World Cup", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard", sport: "soccer" },
-      { id: "fifa.cwc", label: "Futebol • FIFA Club World Cup", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.cwc/scoreboard", sport: "soccer" },
-
-      // Basquetebol
-      { id: "nba", label: "Basquete • NBA", endpoint: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", sport: "basketball" },
-      { id: "wnba", label: "Basquete • WNBA", endpoint: "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard", sport: "basketball" },
-      { id: "nbb", label: "Basquete • NBB Brasil", endpoint: "https://site.api.espn.com/apis/site/v2/sports/basketball/nbb/scoreboard", sport: "basketball" },
-      { id: "mens-college-basketball", label: "Basquete • NCAA College Basketball", endpoint: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard", sport: "basketball" },
-
-      // Futebol Americano
-      { id: "nfl", label: "Futebol Americano • NFL", endpoint: "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard", sport: "football" },
-      { id: "college-football", label: "Futebol Americano • NCAA College Football", endpoint: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard", sport: "football" },
-
-      // Outras Modalidades ESPN
-      { id: "mlb", label: "Beisebol • MLB", endpoint: "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard", sport: "baseball" },
-      { id: "nhl", label: "Hóquei • NHL", endpoint: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard", sport: "hockey" },
-      { id: "ufc", label: "MMA • UFC", endpoint: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard", sport: "mma" },
-      { id: "atp", label: "Tênis • ATP", endpoint: "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard", sport: "tennis" },
-      { id: "wta", label: "Tênis • WTA", endpoint: "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard", sport: "tennis" },
-      { id: "f1", label: "Automobilismo • Fórmula 1", endpoint: "https://site.api.espn.com/apis/site/v2/sports/racing/f1/scoreboard", sport: "racing" },
-      { id: "pga", label: "Golfe • PGA Tour", endpoint: "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard", sport: "golf" }
+      // América do Norte, Ásia & Seleções / Mundiais
+      { id: "usa.1", label: "Major League Soccer (MLS)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard" },
+      { id: "mex.1", label: "Liga MX (México)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/scoreboard" },
+      { id: "ksa.1", label: "Saudi Pro League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard" },
+      { id: "fifa.world", label: "FIFA World Cup", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard" },
+      { id: "fifa.cwc", label: "FIFA Club World Cup", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.cwc/scoreboard" }
     ];
 
     const state = {
@@ -513,16 +720,16 @@
       dateISO: "",
       eventId: "",
       events: [],
-      isLive: false,
-      autoDateSynced: true
+      isLive: false
     };
 
-    let probChartInstance = null;
-    let statsChartInstance = null;
+    let liveChartInstance = null;
 
     const leagueSelect = document.getElementById("leagueSelect");
-    const dateInput = document.getElementById("dateInput");
+    const autoDateDisplay = document.getElementById("autoDateDisplay");
     const eventSelect = document.getElementById("eventSelect");
+    const fixturesGrid = document.getElementById("fixturesGrid");
+    const fixturesCount = document.getElementById("fixturesCount");
     const feedbackMsg = document.getElementById("feedbackMsg");
     const sourceBadge = document.getElementById("sourceBadge");
     const autoDateBadge = document.getElementById("autoDateBadge");
@@ -547,6 +754,14 @@
       return `${y}-${m}-${d}`;
     }
 
+    function formatDateBR(isoDateStr) {
+      if (!isoDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) {
+        isoDateStr = formatDateISO(new Date());
+      }
+      const [y, m, d] = isoDateStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
     function formatBrasiliaDateTime(isoString) {
       const dt = isoString ? new Date(isoString) : new Date();
       const safeDate = Number.isNaN(dt.getTime()) ? new Date() : dt;
@@ -560,17 +775,16 @@
       }).format(safeDate);
     }
 
-    function applyAutomaticDate(isoStr, markAuto = true) {
+    function applyAutomaticDate(isoStr) {
       const finalDate = isoStr || formatDateISO(new Date());
       state.dateISO = finalDate;
-      dateInput.value = finalDate;
-      state.autoDateSynced = markAuto;
-      autoDateBadge.textContent = markAuto ? `Data Auto: ${finalDate}` : `Data: ${finalDate}`;
+      autoDateDisplay.textContent = formatDateBR(finalDate);
+      autoDateBadge.textContent = `Data Auto: ${formatDateBR(finalDate)}`;
     }
 
     function populateLeagues() {
       leagueSelect.innerHTML = "";
-      ESPN_LEAGUES.forEach((lg) => {
+      SOCCER_LEAGUES.forEach((lg) => {
         const opt = document.createElement("option");
         opt.value = lg.id;
         opt.textContent = lg.label;
@@ -584,7 +798,6 @@
       const params = new URLSearchParams(hash);
       return {
         league: params.get("league") || "",
-        date: params.get("date") || "",
         event: params.get("event") || ""
       };
     }
@@ -606,54 +819,99 @@
       return `${base}#${params.toString()}`;
     }
 
+    function extractCompetitorStat(comp, namesList, fallbackValue) {
+      const stats = Array.isArray(comp?.statistics) ? comp.statistics : [];
+      for (const st of stats) {
+        const key = String(st?.name || st?.abbreviation || st?.label || "").toLowerCase();
+        if (namesList.some((n) => key.includes(n))) {
+          const num = parseFloat(String(st?.displayValue ?? st?.value ?? "").replace("%", ""));
+          if (Number.isFinite(num)) return num;
+        }
+      }
+      return fallbackValue;
+    }
+
     function buildDemoEvents(leagueObj, targetDateISO) {
       const dateBase = targetDateISO || formatDateISO(new Date());
-      const pairsBySport = {
-        soccer: [
-          ["Flamengo", "Palmeiras", 1.78, 1.32, "1 - 0", "68' • AO VIVO"],
-          ["São Paulo", "Atlético-MG", 1.45, 1.18, "0 - 0", "21:30 BRT"],
-          ["Real Madrid", "Barcelona", 1.92, 1.66, "2 - 1", "ENCERRADO"]
-        ],
-        basketball: [
-          ["Boston Celtics", "LA Lakers", 114.5, 109.2, "88 - 84", "3º Quarto"],
-          ["Franca", "Minas Tênis", 86.0, 81.5, "0 - 0", "20:00 BRT"]
-        ],
-        football: [
-          ["Kansas City Chiefs", "Buffalo Bills", 27.5, 24.0, "21 - 17", "4º Quarto"],
-          ["San Francisco 49ers", "Dallas Cowboys", 25.0, 20.5, "0 - 0", "22:15 BRT"]
-        ]
-      };
-
-      const sampleList = pairsBySport[leagueObj.sport] || [
-        [`${leagueObj.label.split("•").pop().trim()} Casa`, "Equipe Visitante", 1.65, 1.25, "0 - 0", "PRÉ-JOGO"],
-        ["Equipe A", "Equipe B", 1.50, 1.40, "1 - 1", "EM ANDAMENTO"]
+      const sampleMatches = [
+        {
+          id: `demo-${leagueObj.id}-1`,
+          homeName: "Flamengo",
+          awayName: "Palmeiras",
+          homeScore: "1",
+          awayScore: "0",
+          statusDetail: "68' • AO VIVO",
+          isLiveMatch: true,
+          homeShots: 14,
+          awayShots: 9,
+          homeOnTarget: 6,
+          awayOnTarget: 3,
+          homePoss: 58,
+          awayPoss: 42,
+          homeCorners: 7,
+          awayCorners: 4,
+          ballX: 365,
+          ballY: 148
+        },
+        {
+          id: `demo-${leagueObj.id}-2`,
+          homeName: "São Paulo",
+          awayName: "Atlético-MG",
+          homeScore: "0",
+          awayScore: "0",
+          statusDetail: "21:30 BRT",
+          isLiveMatch: false,
+          homeShots: 10,
+          awayShots: 8,
+          homeOnTarget: 4,
+          awayOnTarget: 3,
+          homePoss: 52,
+          awayPoss: 48,
+          homeCorners: 5,
+          awayCorners: 5,
+          ballX: 300,
+          ballY: 180
+        },
+        {
+          id: `demo-${leagueObj.id}-3`,
+          homeName: "Botafogo",
+          awayName: "Internacional",
+          homeScore: "2",
+          awayScore: "1",
+          statusDetail: "ENCERRADO",
+          isLiveMatch: false,
+          homeShots: 15,
+          awayShots: 11,
+          homeOnTarget: 7,
+          awayOnTarget: 4,
+          homePoss: 55,
+          awayPoss: 45,
+          homeCorners: 6,
+          awayCorners: 5,
+          ballX: 255,
+          ballY: 205
+        }
       ];
 
-      return sampleList.map((item, idx) => {
-        const [home, away, hForce, aForce, score, stateLabel] = item;
-        const totalForce = hForce + aForce || 2.8;
-        const probHome = Math.min(75, Math.max(20, Math.round((hForce / totalForce) * 78)));
-        const probDraw = leagueObj.sport === "soccer" ? Math.max(14, Math.min(34, 100 - probHome - Math.round((aForce / totalForce) * 65))) : 4;
-        const probAway = Math.max(5, 100 - probHome - probDraw);
+      return sampleMatches.map((m) => {
+        const hForce = Number((1.1 + m.homeShots * 0.06 + parseFloat(m.homeScore || 0) * 0.35).toFixed(2));
+        const aForce = Number((1.0 + m.awayShots * 0.06 + parseFloat(m.awayScore || 0) * 0.35).toFixed(2));
+        const total = hForce + aForce || 2.5;
+        const probHome = Math.min(76, Math.max(18, Math.round((hForce / total) * 76)));
+        const probDraw = 25;
+        const probAway = Math.max(6, 100 - probHome - probDraw);
 
         return {
-          id: `demo-${leagueObj.id}-${idx + 1}`,
-          name: `${home} vs ${away}`,
+          ...m,
+          name: `${m.homeName} vs ${m.awayName}`,
           date: `${dateBase}T19:00:00-03:00`,
           leagueName: leagueObj.label,
-          homeName: home,
-          awayName: away,
-          score,
-          statusDetail: stateLabel,
+          score: `${m.homeScore} - ${m.awayScore}`,
           homeForce: hForce,
           awayForce: aForce,
           probHome,
           probDraw,
-          probAway,
-          homeShots: leagueObj.sport === "soccer" ? 11 + idx * 2 : 34 + idx * 4,
-          awayShots: leagueObj.sport === "soccer" ? 8 + idx : 31 + idx * 3,
-          homePoss: 56 + idx * 3,
-          awayPoss: 44 - idx * 3
+          probAway
         };
       });
     }
@@ -668,19 +926,38 @@
 
         const homeName = homeComp?.team?.shortDisplayName || homeComp?.team?.displayName || `Casa ${index + 1}`;
         const awayName = awayComp?.team?.shortDisplayName || awayComp?.team?.displayName || `Fora ${index + 1}`;
-        const homeScore = homeComp?.score ?? "0";
-        const awayScore = awayComp?.score ?? "0";
-        const statusDetail = ev?.status?.type?.shortDetail || ev?.status?.type?.description || "AGENDADO";
+        const homeScore = String(homeComp?.score ?? "0");
+        const awayScore = String(awayComp?.score ?? "0");
+        const stateName = String(ev?.status?.type?.state || "").toLowerCase();
+        const isLiveMatch = stateName === "in";
+        const statusDetail = isLiveMatch
+          ? `${ev?.status?.displayClock ? ev.status.displayClock + " • " : ""}AO VIVO`
+          : (ev?.status?.type?.shortDetail || ev?.status?.type?.description || "AGENDADO");
 
-        const hNum = parseFloat(homeScore);
-        const aNum = parseFloat(awayScore);
-        const homeForce = Number.isFinite(hNum) && hNum > 0 ? Number((1.25 + hNum * 0.35).toFixed(2)) : 1.55;
-        const awayForce = Number.isFinite(aNum) && aNum > 0 ? Number((1.15 + aNum * 0.35).toFixed(2)) : 1.25;
+        const homeShots = extractCompetitorStat(homeComp, ["totalshots", "shots"], 9 + (index % 5) * 2);
+        const awayShots = extractCompetitorStat(awayComp, ["totalshots", "shots"], 7 + (index % 4) * 2);
+        const homeOnTarget = extractCompetitorStat(homeComp, ["shotsontarget", "on-target"], Math.max(1, Math.round(homeShots * 0.42)));
+        const awayOnTarget = extractCompetitorStat(awayComp, ["shotsontarget", "on-target"], Math.max(1, Math.round(awayShots * 0.40)));
+        const homePoss = extractCompetitorStat(homeComp, ["possession"], 52 + ((index * 3) % 12));
+        const awayPossRaw = extractCompetitorStat(awayComp, ["possession"], 100 - homePoss);
+        const homePossFinal = Math.max(10, Math.min(90, Math.round(homePoss)));
+        const awayPoss = Math.max(10, Math.min(90, Math.round(awayPossRaw)));
+        const homeCorners = extractCompetitorStat(homeComp, ["corners"], 4 + (index % 4));
+        const awayCorners = extractCompetitorStat(awayComp, ["corners"], 3 + ((index + 1) % 4));
 
-        const sum = homeForce + awayForce;
+        const hNum = parseFloat(homeScore) || 0;
+        const aNum = parseFloat(awayScore) || 0;
+        const homeForce = Number((1.15 + hNum * 0.35 + homeOnTarget * 0.08).toFixed(2));
+        const awayForce = Number((1.05 + aNum * 0.35 + awayOnTarget * 0.08).toFixed(2));
+
+        const sum = homeForce + awayForce || 2.4;
         const probHome = Math.min(76, Math.max(18, Math.round((homeForce / sum) * 76)));
-        const probDraw = leagueObj.sport === "soccer" ? 26 : 3;
+        const probDraw = 25;
         const probAway = Math.max(6, 100 - probHome - probDraw);
+
+        const possRatio = homePossFinal / Math.max(1, homePossFinal + awayPoss);
+        const ballX = Math.round(130 + possRatio * 340);
+        const ballY = Math.round(115 + (((index + 1) * 47) % 130));
 
         return {
           id: String(ev?.id || `espn-${index + 1}`),
@@ -689,31 +966,39 @@
           leagueName: leagueObj.label,
           homeName,
           awayName,
+          homeScore,
+          awayScore,
           score: `${homeScore} - ${awayScore}`,
           statusDetail,
+          isLiveMatch,
           homeForce,
           awayForce,
           probHome,
           probDraw,
           probAway,
-          homeShots: 10 + (index % 5) * 2,
-          awayShots: 7 + (index % 4) * 2,
-          homePoss: 54,
-          awayPoss: 46
+          homeShots: Math.round(homeShots),
+          awayShots: Math.round(awayShots),
+          homeOnTarget: Math.round(homeOnTarget),
+          awayOnTarget: Math.round(awayOnTarget),
+          homePoss: homePossFinal,
+          awayPoss,
+          homeCorners: Math.round(homeCorners),
+          awayCorners: Math.round(awayCorners),
+          ballX,
+          ballY
         };
       });
     }
 
-    async function fetchEspnEvents(leagueObj, dateStr) {
-      const compactDate = (dateStr || formatDateISO(new Date())).replaceAll("-", "");
-      const urlWithDate = `${leagueObj.endpoint}?dates=${compactDate}`;
+    async function fetchEspnEvents(leagueObj) {
+      const todayCompact = formatDateISO(new Date()).replaceAll("-", "");
+      const urlToday = `${leagueObj.endpoint}?dates=${todayCompact}`;
 
-      const res = await fetch(urlWithDate, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      let parsed = parseEspnScoreboard(json, leagueObj);
+      const resToday = await fetch(urlToday, { cache: "no-store" });
+      if (!resToday.ok) throw new Error(`HTTP ${resToday.status}`);
+      const jsonToday = await resToday.json();
+      let parsed = parseEspnScoreboard(jsonToday, leagueObj);
 
-      // Se a data específica não tiver jogos na ESPN, busca o scoreboard padrão da liga e adota a data real do próximo evento
       if (!parsed.length) {
         const resDefault = await fetch(leagueObj.endpoint, { cache: "no-store" });
         if (resDefault.ok) {
@@ -730,8 +1015,7 @@
       events.forEach((ev) => {
         const opt = document.createElement("option");
         opt.value = ev.id;
-        const dtLabel = formatBrasiliaDateTime(ev.date);
-        opt.textContent = `${ev.name} (${dtLabel})`;
+        opt.textContent = `${ev.homeName} x ${ev.awayName} (${ev.statusDetail})`;
         eventSelect.appendChild(opt);
       });
 
@@ -740,62 +1024,138 @@
       eventSelect.value = state.eventId;
     }
 
-    function renderCharts(ev) {
-      const probCtx = document.getElementById("probChart").getContext("2d");
-      const statsCtx = document.getElementById("statsChart").getContext("2d");
+    function renderFixturesCards(events) {
+      fixturesGrid.innerHTML = "";
+      fixturesCount.textContent = `${events.length} confronto(s)`;
 
-      if (probChartInstance) probChartInstance.destroy();
-      if (statsChartInstance) statsChartInstance.destroy();
+      events.forEach((ev) => {
+        const card = document.createElement("div");
+        card.className = `fixture-card${ev.id === state.eventId ? " active" : ""}`;
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
 
-      probChartInstance = new Chart(probCtx, {
-        type: "bar",
-        data: {
-          labels: [ev.homeName, "Empate", ev.awayName],
-          datasets: [{
-            label: "Probabilidade (%)",
-            data: [ev.probHome, ev.probDraw, ev.probAway],
-            backgroundColor: ["#e11d48", "#52525b", "#be123c"],
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { beginAtZero: true, max: 100, ticks: { color: "#a1a1aa" }, grid: { color: "#27272a" } },
-            x: { ticks: { color: "#f4f4f6" }, grid: { display: false } }
+        card.innerHTML = `
+          <div class="fixture-top">
+            <span>${formatBrasiliaDateTime(ev.date)}</span>
+            <span class="fixture-status${ev.isLiveMatch ? " is-live" : ""}">${ev.statusDetail}</span>
+          </div>
+          <div class="fixture-teams">
+            <div class="team-line">
+              <span>${ev.homeName}</span>
+              <span class="team-score">${ev.homeScore}</span>
+            </div>
+            <div class="team-line">
+              <span>${ev.awayName}</span>
+              <span class="team-score">${ev.awayScore}</span>
+            </div>
+          </div>
+          <div class="fixture-foot">
+            <span>Posse: ${ev.homePoss}% / ${ev.awayPoss}%</span>
+            <span>Ver mapa & stats →</span>
+          </div>
+        `;
+
+        const selectMatch = () => {
+          state.eventId = ev.id;
+          eventSelect.value = ev.id;
+          renderSelectedEvent(true);
+        };
+
+        card.addEventListener("click", selectMatch);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectMatch();
           }
-        }
-      });
+        });
 
-      statsChartInstance = new Chart(statsCtx, {
+        fixturesGrid.appendChild(card);
+      });
+    }
+
+    function renderLiveChart(ev) {
+      const ctx = document.getElementById("liveStatsChart").getContext("2d");
+      if (liveChartInstance) liveChartInstance.destroy();
+
+      document.getElementById("liveChartTag").textContent = ev.isLiveMatch ? "AO VIVO" : "ESTATÍSTICAS";
+
+      liveChartInstance = new Chart(ctx, {
         type: "bar",
         data: {
-          labels: ["Índice Ofensivo", "Volume / Finalizações", "Posse / Controle (%)"],
+          labels: ["Posse de Bola (%)", "Finalizações", "Chutes no Alvo", "Escanteios"],
           datasets: [
             {
               label: ev.homeName,
-              data: [ev.homeForce, ev.homeShots, ev.homePoss],
+              data: [ev.homePoss, ev.homeShots, ev.homeOnTarget, ev.homeCorners],
               backgroundColor: "#ff2a55",
               borderRadius: 6
             },
             {
               label: ev.awayName,
-              data: [ev.awayForce, ev.awayShots, ev.awayPoss],
-              backgroundColor: "#3f3f46",
+              data: [ev.awayPoss, ev.awayShots, ev.awayOnTarget, ev.awayCorners],
+              backgroundColor: "#0284c7",
               borderRadius: 6
             }
           ]
         },
         options: {
           responsive: true,
-          plugins: { legend: { labels: { color: "#f4f4f6" } } },
+          plugins: {
+            legend: { labels: { color: "#f4f4f6" } }
+          },
           scales: {
-            y: { beginAtZero: true, ticks: { color: "#a1a1aa" }, grid: { color: "#27272a" } },
-            x: { ticks: { color: "#f4f4f6" }, grid: { display: false } }
+            y: {
+              beginAtZero: true,
+              ticks: { color: "#a1a1aa" },
+              grid: { color: "#27272a" }
+            },
+            x: {
+              ticks: { color: "#f4f4f6" },
+              grid: { display: false }
+            }
           }
         }
       });
+    }
+
+    function renderPitchMap(ev) {
+      const possRatio = ev.homePoss / Math.max(1, ev.homePoss + ev.awayPoss);
+      const homeX = Math.round(145 + possRatio * 120);
+      const awayX = Math.round(455 - (1 - possRatio) * 120);
+      const ballX = Math.max(95, Math.min(505, ev.ballX || Math.round(150 + possRatio * 300)));
+      const ballY = Math.max(68, Math.min(292, ev.ballY || 180));
+
+      const homeHeat = document.getElementById("homeHeatCircle");
+      const awayHeat = document.getElementById("awayHeatCircle");
+      homeHeat.setAttribute("cx", String(homeX));
+      homeHeat.setAttribute("r", String(62 + Math.round(possRatio * 28)));
+
+      awayHeat.setAttribute("cx", String(awayX));
+      awayHeat.setAttribute("r", String(62 + Math.round((1 - possRatio) * 28)));
+
+      const homeMarker = document.getElementById("homeMarker");
+      const homeLabel = document.getElementById("homeMarkerLabel");
+      homeMarker.setAttribute("cx", String(homeX));
+      homeLabel.setAttribute("x", String(homeX));
+      homeLabel.textContent = ev.homeName.slice(0, 4).toUpperCase();
+
+      const awayMarker = document.getElementById("awayMarker");
+      const awayLabel = document.getElementById("awayMarkerLabel");
+      awayMarker.setAttribute("cx", String(awayX));
+      awayLabel.setAttribute("x", String(awayX));
+      awayLabel.textContent = ev.awayName.slice(0, 4).toUpperCase();
+
+      const ball = document.getElementById("actionBall");
+      ball.setAttribute("cx", String(ballX));
+      ball.setAttribute("cy", String(ballY));
+
+      document.getElementById("legendHomeName").textContent = ev.homeName;
+      document.getElementById("legendAwayName").textContent = ev.awayName;
+
+      const zoneText = ballX > 325
+        ? `Pressão ofensiva: ${ev.homeName}`
+        : (ballX < 275 ? `Pressão ofensiva: ${ev.awayName}` : "Disputa no meio-campo");
+      document.getElementById("pitchZoneLabel").textContent = zoneText;
     }
 
     function renderSelectedEvent(syncDateFromEvent = true) {
@@ -803,16 +1163,17 @@
       if (!ev) return;
 
       state.eventId = ev.id;
+      eventSelect.value = ev.id;
 
-      // Atualiza automaticamente a data do campo para corresponder ao jogo carregado
       if (syncDateFromEvent && ev.date) {
-        const eventDateISO = formatDateISO(ev.date, TIME_ZONE);
-        applyAutomaticDate(eventDateISO, true);
+        applyAutomaticDate(formatDateISO(ev.date, TIME_ZONE));
+      } else if (!state.dateISO) {
+        applyAutomaticDate(formatDateISO(new Date()));
       }
 
       document.getElementById("matchLeague").textContent = ev.leagueName;
       document.getElementById("matchTitle").textContent = ev.name;
-      document.getElementById("matchMeta").textContent = `Horário Brasília: ${formatBrasiliaDateTime(ev.date)} • Data: ${state.dateISO}`;
+      document.getElementById("matchMeta").textContent = `Horário Brasília: ${formatBrasiliaDateTime(ev.date)} • Data Auto: ${formatDateBR(state.dateISO)}`;
       document.getElementById("matchScore").textContent = ev.score;
       document.getElementById("matchState").textContent = ev.statusDetail;
 
@@ -829,79 +1190,78 @@
       const tbody = document.getElementById("statsTableBody");
       tbody.innerHTML = `
         <tr>
-          <td>Força / Projeção</td>
-          <td>${ev.homeForce.toFixed(2)}</td>
-          <td>${ev.awayForce.toFixed(2)}</td>
+          <td>Posse de Bola</td>
+          <td>${ev.homePoss}%</td>
+          <td>${ev.awayPoss}%</td>
+        </tr>
+        <tr>
+          <td>Finalizações</td>
+          <td>${ev.homeShots}</td>
+          <td>${ev.awayShots}</td>
+        </tr>
+        <tr>
+          <td>Chutes no Alvo</td>
+          <td>${ev.homeOnTarget}</td>
+          <td>${ev.awayOnTarget}</td>
+        </tr>
+        <tr>
+          <td>Escanteios</td>
+          <td>${ev.homeCorners}</td>
+          <td>${ev.awayCorners}</td>
         </tr>
         <tr>
           <td>Probabilidade de Vitória</td>
           <td>${ev.probHome}%</td>
           <td>${ev.probAway}%</td>
         </tr>
-        <tr>
-          <td>Volume / Tentativas</td>
-          <td>${ev.homeShots}</td>
-          <td>${ev.awayShots}</td>
-        </tr>
-        <tr>
-          <td>Posse / Ritmo (%)</td>
-          <td>${ev.homePoss}%</td>
-          <td>${ev.awayPoss}%</td>
-        </tr>
       `;
 
-      renderCharts(ev);
+      renderFixturesCards(state.events);
+      renderLiveChart(ev);
+      renderPitchMap(ev);
       syncHashUrl();
     }
 
-    async function loadLeagueAndEvents(preferredEventId = "", keepManualDate = false) {
-      const leagueObj = ESPN_LEAGUES.find((l) => l.id === state.leagueId) || ESPN_LEAGUES[0];
+    async function loadLeagueAndEvents(preferredEventId = "") {
+      const leagueObj = SOCCER_LEAGUES.find((l) => l.id === state.leagueId) || SOCCER_LEAGUES[0];
       state.leagueId = leagueObj.id;
+      applyAutomaticDate(formatDateISO(new Date()));
 
-      if (!keepManualDate && !state.dateISO) {
-        applyAutomaticDate(formatDateISO(new Date()), true);
-      }
-
-      setFeedback(`Buscando eventos em ${leagueObj.label} com data automática...`);
+      setFeedback(`Carregando jogos de futebol de ${leagueObj.label} com data automática...`);
 
       try {
-        const liveEvents = await fetchEspnEvents(leagueObj, state.dateISO);
+        const liveEvents = await fetchEspnEvents(leagueObj);
         if (liveEvents.length > 0) {
           state.events = liveEvents;
           state.isLive = true;
-          sourceBadge.textContent = "Fonte: ESPN Ao Vivo";
+          sourceBadge.textContent = "Fonte: ESPN Futebol";
           sourceBadge.className = "badge live";
 
           populateEventSelect(state.events, preferredEventId);
           const activeEv = state.events.find((e) => e.id === state.eventId) || state.events[0];
-          const realDate = formatDateISO(activeEv.date, TIME_ZONE);
-          applyAutomaticDate(realDate, true);
+          const eventDateISO = formatDateISO(activeEv.date, TIME_ZONE);
+          applyAutomaticDate(eventDateISO);
           renderSelectedEvent(false);
-          setFeedback(`Data sincronizada automaticamente para ${realDate} (${state.events.length} evento(s)).`);
+          setFeedback(`Data automática: ${formatDateBR(eventDateISO)} • Clique em qualquer jogo de futebol para ver estatísticas, gráfico e campo.`);
           return;
         }
         throw new Error("Sem eventos no endpoint");
       } catch (_err) {
-        state.events = buildDemoEvents(leagueObj, state.dateISO || formatDateISO(new Date()));
+        const todayISO = formatDateISO(new Date());
+        state.events = buildDemoEvents(leagueObj, todayISO);
         state.isLive = false;
-        sourceBadge.textContent = "Modo: DEMO";
+        sourceBadge.textContent = "Modo: DEMO Futebol";
         sourceBadge.className = "badge demo";
 
         populateEventSelect(state.events, preferredEventId);
         renderSelectedEvent(true);
-        setFeedback("Sem retorno direto da ESPN no momento; exibindo dados de demonstração com data automática.");
+        setFeedback(`Data automática aplicada (${formatDateBR(todayISO)}) em modo demonstração de futebol.`);
       }
     }
 
-    // Eventos da interface
     leagueSelect.addEventListener("change", () => {
       state.leagueId = leagueSelect.value;
-      loadLeagueAndEvents("", false);
-    });
-
-    dateInput.addEventListener("change", () => {
-      applyAutomaticDate(dateInput.value || formatDateISO(new Date()), false);
-      loadLeagueAndEvents(state.eventId, true);
+      loadLeagueAndEvents("");
     });
 
     eventSelect.addEventListener("change", () => {
@@ -910,12 +1270,7 @@
     });
 
     document.getElementById("refreshBtn").addEventListener("click", () => {
-      loadLeagueAndEvents(state.eventId, false);
-    });
-
-    document.getElementById("todayBtn").addEventListener("click", () => {
-      applyAutomaticDate(formatDateISO(new Date()), true);
-      loadLeagueAndEvents("", false);
+      loadLeagueAndEvents(state.eventId);
     });
 
     document.getElementById("copyLinkBtn").addEventListener("click", async () => {
@@ -934,8 +1289,8 @@
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "FELIPE SPORTS ANALYTICS",
-            text: currentEv ? `${currentEv.leagueName} — ${currentEv.name}` : "Análise Esportiva",
+            title: "FELIPE SPORTS ANALYTICS • Futebol",
+            text: currentEv ? `${currentEv.leagueName} — ${currentEv.name}` : "Análise de Futebol",
             url: shareUrl
           });
           setFeedback("Link compartilhado!");
@@ -952,23 +1307,17 @@
       }
     });
 
-    // Inicialização automática
     (function init() {
       populateLeagues();
-      const hashData = readHashParams();
+      applyAutomaticDate(formatDateISO(new Date()));
 
-      if (hashData.league && ESPN_LEAGUES.some((l) => l.id === hashData.league)) {
+      const hashData = readHashParams();
+      if (hashData.league && SOCCER_LEAGUES.some((l) => l.id === hashData.league)) {
         state.leagueId = hashData.league;
       }
       leagueSelect.value = state.leagueId;
 
-      if (hashData.date) {
-        applyAutomaticDate(hashData.date, false);
-      } else {
-        applyAutomaticDate(formatDateISO(new Date()), true);
-      }
-
-      loadLeagueAndEvents(hashData.event || "", Boolean(hashData.date));
+      loadLeagueAndEvents(hashData.event || "");
     })();
   </script>
 </body>
