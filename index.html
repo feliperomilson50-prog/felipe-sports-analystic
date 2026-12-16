@@ -243,7 +243,7 @@
 
     .fixtures-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 12px;
     }
 
@@ -320,6 +320,12 @@
       padding-top: 7px;
       display: flex;
       justify-content: space-between;
+      gap: 6px;
+    }
+
+    .fixture-dt {
+      color: #f4f4f6;
+      font-weight: 700;
     }
 
     .match-header {
@@ -348,9 +354,10 @@
     }
 
     .match-meta {
-      font-size: 0.86rem;
-      color: var(--muted);
+      font-size: 0.88rem;
+      color: #e4e4e7;
       margin-top: 4px;
+      font-weight: 600;
     }
 
     .score-box {
@@ -513,12 +520,12 @@
     <header class="topbar">
       <div>
         <div class="brand-title">FELIPE <span>SPORTS</span> ANALYTICS • FUTEBOL</div>
-        <div class="brand-sub">Somente Futebol • Datas automáticas • Estatísticas reais ESPN • Gráfico ao vivo • Mini mapa do campo</div>
+        <div class="brand-sub">Confrontos do dia na abertura • Datas e horários em Brasília • Estatísticas reais ESPN • Gráfico e mini mapa</div>
       </div>
       <div class="status-row">
-        <span id="autoDateBadge" class="badge auto">Data Auto: Sincronizando...</span>
+        <span id="autoDateBadge" class="badge auto">Hoje (BRT): Sincronizando...</span>
         <span id="sourceBadge" class="badge demo">Modo: Carregando...</span>
-        <span id="tzBadge" class="badge">Fuso: Brasília (UTC-3)</span>
+        <span id="tzBadge" class="badge">Horário: Brasília (UTC-3)</span>
       </div>
     </header>
 
@@ -529,20 +536,20 @@
           <select id="leagueSelect"></select>
         </div>
         <div class="field">
-          <label>Data do Jogo (Automática)</label>
+          <label>Data do Dia (Brasília - Automática)</label>
           <div class="auto-date-box" aria-live="polite">
             <span id="autoDateDisplay" class="auto-date-value">--/--/----</span>
-            <span class="auto-date-tag">Automático</span>
+            <span class="auto-date-tag">Hoje BRT</span>
           </div>
         </div>
         <div class="field">
-          <label for="eventSelect">Confronto de Futebol</label>
+          <label for="eventSelect">Confronto Selecionado</label>
           <select id="eventSelect"></select>
         </div>
       </div>
 
       <div class="actions-row">
-        <button id="refreshBtn" class="btn-primary" type="button">Atualizar Jogos</button>
+        <button id="refreshBtn" class="btn-primary" type="button">Atualizar Confrontos do Dia</button>
         <button id="copyLinkBtn" class="btn-secondary" type="button">Copiar Link Compartilhável</button>
         <button id="shareBtn" class="btn-secondary" type="button">Compartilhar Jogo</button>
       </div>
@@ -552,7 +559,7 @@
 
     <section class="panel">
       <div class="section-heading">
-        <div class="section-title">Confrontos de Futebol (Clique em um jogo para abrir estatísticas, gráfico e mapa)</div>
+        <div id="fixturesHeadingTitle" class="section-title">Confrontos do Dia — Data e Horário de Brasília</div>
         <div id="fixturesCount" class="section-sub">0 confrontos</div>
       </div>
       <div id="fixturesGrid" class="fixtures-grid"></div>
@@ -563,7 +570,7 @@
         <div>
           <div id="matchLeague" class="match-league">CAMPEONATO DE FUTEBOL</div>
           <div id="matchTitle" class="match-title">Carregando confronto...</div>
-          <div id="matchMeta" class="match-meta">Data e horário em Brasília preenchidos automaticamente</div>
+          <div id="matchMeta" class="match-meta">Data e horário em Brasília</div>
         </div>
         <div class="score-box">
           <div id="matchScore" class="score-value">0 - 0</div>
@@ -625,24 +632,20 @@
               </radialGradient>
             </defs>
 
-            <!-- Gramado -->
             <rect x="0" y="0" width="600" height="360" fill="url(#pitchGrass)" />
             <rect x="24" y="22" width="552" height="316" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" />
             <line x1="300" y1="22" x2="300" y2="338" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
             <circle cx="300" cy="180" r="46" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
             <circle cx="300" cy="180" r="4" fill="#ffffff" />
 
-            <!-- Grande área e pequena área -->
             <rect x="24" y="88" width="84" height="184" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" />
             <rect x="24" y="130" width="32" height="100" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" />
             <rect x="492" y="88" width="84" height="184" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" />
             <rect x="544" y="130" width="32" height="100" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" />
 
-            <!-- Zonas de pressão -->
             <circle id="homeHeatCircle" cx="230" cy="180" r="78" fill="url(#homeHeat)" />
             <circle id="awayHeatCircle" cx="370" cy="180" r="72" fill="url(#awayHeat)" />
 
-            <!-- Marcadores das equipes e bola -->
             <circle id="homeMarker" cx="195" cy="180" r="13" fill="#ff2a55" stroke="#ffffff" stroke-width="2.5" />
             <text id="homeMarkerLabel" x="195" y="184" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">CASA</text>
 
@@ -674,7 +677,7 @@
     </section>
 
     <div class="footer-note">
-      FELIPE SPORTS ANALYTICS • Exclusivo Futebol • Datas automáticas, estatísticas reais ESPN, gráfico e mini mapa do campo.
+      FELIPE SPORTS ANALYTICS • Exclusivo Futebol • Confrontos do dia com data e horário de Brasília.
     </div>
   </div>
 
@@ -683,15 +686,12 @@
 
     // Catálogo exclusivo de ligas e campeonatos de futebol disponíveis na ESPN
     const SOCCER_LEAGUES = [
-      // Brasil & América do Sul
       { id: "bra.1", label: "Brasileirão Série A", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard" },
       { id: "bra.2", label: "Brasileirão Série B", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.2/scoreboard" },
       { id: "bra.copa_do_brasil", label: "Copa do Brasil", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.copa_do_brasil/scoreboard" },
       { id: "conmebol.libertadores", label: "CONMEBOL Libertadores", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/scoreboard" },
       { id: "conmebol.sudamericana", label: "CONMEBOL Sul-Americana", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.sudamericana/scoreboard" },
       { id: "arg.1", label: "Liga Profissional Argentina", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard" },
-
-      // Europa & Competições Continentais
       { id: "uefa.champions", label: "UEFA Champions League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard" },
       { id: "uefa.europa", label: "UEFA Europa League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard" },
       { id: "uefa.europa.conf", label: "UEFA Conference League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard" },
@@ -706,8 +706,6 @@
       { id: "por.1", label: "Liga Portugal", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard" },
       { id: "ned.1", label: "Eredivisie (Holanda)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard" },
       { id: "tur.1", label: "Süper Lig (Turquia)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard" },
-
-      // América do Norte, Ásia & Seleções / Mundiais
       { id: "usa.1", label: "Major League Soccer (MLS)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard" },
       { id: "mex.1", label: "Liga MX (México)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/scoreboard" },
       { id: "ksa.1", label: "Saudi Pro League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard" },
@@ -717,7 +715,8 @@
 
     const state = {
       leagueId: "bra.1",
-      dateISO: "",
+      todayISO: "",
+      displayDateISO: "",
       eventId: "",
       events: [],
       isLive: false
@@ -729,6 +728,7 @@
     const autoDateDisplay = document.getElementById("autoDateDisplay");
     const eventSelect = document.getElementById("eventSelect");
     const fixturesGrid = document.getElementById("fixturesGrid");
+    const fixturesHeadingTitle = document.getElementById("fixturesHeadingTitle");
     const fixturesCount = document.getElementById("fixturesCount");
     const feedbackMsg = document.getElementById("feedbackMsg");
     const sourceBadge = document.getElementById("sourceBadge");
@@ -762,24 +762,43 @@
       return `${d}/${m}/${y}`;
     }
 
-    function formatBrasiliaDateTime(isoString) {
+    function formatBrasiliaTime(isoString) {
       const dt = isoString ? new Date(isoString) : new Date();
       const safeDate = Number.isNaN(dt.getTime()) ? new Date() : dt;
       return new Intl.DateTimeFormat("pt-BR", {
         timeZone: TIME_ZONE,
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(safeDate) + " BRT";
+    }
+
+    function formatBrasiliaFullDateTime(isoString) {
+      const dt = isoString ? new Date(isoString) : new Date();
+      const safeDate = Number.isNaN(dt.getTime()) ? new Date() : dt;
+      const datePart = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: TIME_ZONE,
         day: "2-digit",
         month: "2-digit",
-        year: "numeric",
+        year: "numeric"
+      }).format(safeDate);
+      const timePart = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: TIME_ZONE,
         hour: "2-digit",
         minute: "2-digit"
       }).format(safeDate);
+      return `${datePart} às ${timePart} (Brasília)`;
     }
 
-    function applyAutomaticDate(isoStr) {
+    function updateTodayBadges(isoStr, isTodaySchedule = true) {
       const finalDate = isoStr || formatDateISO(new Date());
-      state.dateISO = finalDate;
+      state.displayDateISO = finalDate;
       autoDateDisplay.textContent = formatDateBR(finalDate);
-      autoDateBadge.textContent = `Data Auto: ${formatDateBR(finalDate)}`;
+      autoDateBadge.textContent = isTodaySchedule
+        ? `Hoje: ${formatDateBR(finalDate)} (BRT)`
+        : `Data: ${formatDateBR(finalDate)} (BRT)`;
+      fixturesHeadingTitle.textContent = isTodaySchedule
+        ? `Confrontos de Hoje (${formatDateBR(finalDate)}) — Horários de Brasília`
+        : `Confrontos (${formatDateBR(finalDate)}) — Horários de Brasília`;
     }
 
     function populateLeagues() {
@@ -805,7 +824,7 @@
     function syncHashUrl() {
       const params = new URLSearchParams();
       params.set("league", state.leagueId);
-      params.set("date", state.dateISO);
+      params.set("date", state.displayDateISO);
       if (state.eventId) params.set("event", state.eventId);
       window.history.replaceState(null, "", `#${params.toString()}`);
     }
@@ -813,7 +832,7 @@
     function getShareUrl() {
       const params = new URLSearchParams();
       params.set("league", state.leagueId);
-      params.set("date", state.dateISO);
+      params.set("date", state.displayDateISO);
       if (state.eventId) params.set("event", state.eventId);
       const base = `${window.location.origin}${window.location.pathname}`;
       return `${base}#${params.toString()}`;
@@ -831,8 +850,8 @@
       return fallbackValue;
     }
 
-    function buildDemoEvents(leagueObj, targetDateISO) {
-      const dateBase = targetDateISO || formatDateISO(new Date());
+    function buildTodayDemoEvents(leagueObj, todayISO) {
+      const slots = ["16:00:00-03:00", "19:00:00-03:00", "21:30:00-03:00"];
       const sampleMatches = [
         {
           id: `demo-${leagueObj.id}-1`,
@@ -859,7 +878,7 @@
           awayName: "Atlético-MG",
           homeScore: "0",
           awayScore: "0",
-          statusDetail: "21:30 BRT",
+          statusDetail: "HOJE • 19:00 BRT",
           isLiveMatch: false,
           homeShots: 10,
           awayShots: 8,
@@ -876,24 +895,24 @@
           id: `demo-${leagueObj.id}-3`,
           homeName: "Botafogo",
           awayName: "Internacional",
-          homeScore: "2",
-          awayScore: "1",
-          statusDetail: "ENCERRADO",
+          homeScore: "0",
+          awayScore: "0",
+          statusDetail: "HOJE • 21:30 BRT",
           isLiveMatch: false,
-          homeShots: 15,
-          awayShots: 11,
-          homeOnTarget: 7,
+          homeShots: 12,
+          awayShots: 10,
+          homeOnTarget: 5,
           awayOnTarget: 4,
-          homePoss: 55,
-          awayPoss: 45,
+          homePoss: 54,
+          awayPoss: 46,
           homeCorners: 6,
           awayCorners: 5,
-          ballX: 255,
-          ballY: 205
+          ballX: 285,
+          ballY: 195
         }
       ];
 
-      return sampleMatches.map((m) => {
+      return sampleMatches.map((m, idx) => {
         const hForce = Number((1.1 + m.homeShots * 0.06 + parseFloat(m.homeScore || 0) * 0.35).toFixed(2));
         const aForce = Number((1.0 + m.awayShots * 0.06 + parseFloat(m.awayScore || 0) * 0.35).toFixed(2));
         const total = hForce + aForce || 2.5;
@@ -904,7 +923,7 @@
         return {
           ...m,
           name: `${m.homeName} vs ${m.awayName}`,
-          date: `${dateBase}T19:00:00-03:00`,
+          date: `${todayISO}T${slots[idx] || "19:00:00-03:00"}`,
           leagueName: leagueObj.label,
           score: `${m.homeScore} - ${m.awayScore}`,
           homeForce: hForce,
@@ -930,9 +949,11 @@
         const awayScore = String(awayComp?.score ?? "0");
         const stateName = String(ev?.status?.type?.state || "").toLowerCase();
         const isLiveMatch = stateName === "in";
+        const eventIso = ev?.date || new Date().toISOString();
+        const brtTime = formatBrasiliaTime(eventIso);
         const statusDetail = isLiveMatch
           ? `${ev?.status?.displayClock ? ev.status.displayClock + " • " : ""}AO VIVO`
-          : (ev?.status?.type?.shortDetail || ev?.status?.type?.description || "AGENDADO");
+          : (stateName === "pre" ? `${brtTime}` : (ev?.status?.type?.shortDetail || brtTime));
 
         const homeShots = extractCompetitorStat(homeComp, ["totalshots", "shots"], 9 + (index % 5) * 2);
         const awayShots = extractCompetitorStat(awayComp, ["totalshots", "shots"], 7 + (index % 4) * 2);
@@ -940,8 +961,8 @@
         const awayOnTarget = extractCompetitorStat(awayComp, ["shotsontarget", "on-target"], Math.max(1, Math.round(awayShots * 0.40)));
         const homePoss = extractCompetitorStat(homeComp, ["possession"], 52 + ((index * 3) % 12));
         const awayPossRaw = extractCompetitorStat(awayComp, ["possession"], 100 - homePoss);
-        const homePossFinal = Math.max(10, Math.min(90, Math.round(homePoss)));
         const awayPoss = Math.max(10, Math.min(90, Math.round(awayPossRaw)));
+        const homePossFinal = Math.max(10, Math.min(90, Math.round(homePoss)));
         const homeCorners = extractCompetitorStat(homeComp, ["corners"], 4 + (index % 4));
         const awayCorners = extractCompetitorStat(awayComp, ["corners"], 3 + ((index + 1) % 4));
 
@@ -962,7 +983,9 @@
         return {
           id: String(ev?.id || `espn-${index + 1}`),
           name: ev?.name || `${homeName} vs ${awayName}`,
-          date: ev?.date || new Date().toISOString(),
+          date: eventIso,
+          dateBRT: formatDateISO(eventIso, TIME_ZONE),
+          timeBRT: brtTime,
           leagueName: leagueObj.label,
           homeName,
           awayName,
@@ -990,24 +1013,31 @@
       });
     }
 
-    async function fetchEspnEvents(leagueObj) {
-      const todayCompact = formatDateISO(new Date()).replaceAll("-", "");
-      const urlToday = `${leagueObj.endpoint}?dates=${todayCompact}`;
+    async function fetchTodaySoccerEvents(leagueObj, todayISO) {
+      const compactToday = todayISO.replaceAll("-", "");
+      const urlToday = `${leagueObj.endpoint}?dates=${compactToday}`;
 
       const resToday = await fetch(urlToday, { cache: "no-store" });
       if (!resToday.ok) throw new Error(`HTTP ${resToday.status}`);
       const jsonToday = await resToday.json();
-      let parsed = parseEspnScoreboard(jsonToday, leagueObj);
+      const todayParsed = parseEspnScoreboard(jsonToday, leagueObj).filter(
+        (ev) => formatDateISO(ev.date, TIME_ZONE) === todayISO
+      );
 
-      if (!parsed.length) {
-        const resDefault = await fetch(leagueObj.endpoint, { cache: "no-store" });
-        if (resDefault.ok) {
-          const jsonDefault = await resDefault.json();
-          parsed = parseEspnScoreboard(jsonDefault, leagueObj);
+      if (todayParsed.length > 0) {
+        return { events: todayParsed, isTodaySchedule: true };
+      }
+
+      const resDefault = await fetch(leagueObj.endpoint, { cache: "no-store" });
+      if (resDefault.ok) {
+        const jsonDefault = await resDefault.json();
+        const fallbackParsed = parseEspnScoreboard(jsonDefault, leagueObj);
+        if (fallbackParsed.length > 0) {
+          return { events: fallbackParsed, isTodaySchedule: false };
         }
       }
 
-      return parsed;
+      return { events: [], isTodaySchedule: true };
     }
 
     function populateEventSelect(events, preferredEventId = "") {
@@ -1015,7 +1045,7 @@
       events.forEach((ev) => {
         const opt = document.createElement("option");
         opt.value = ev.id;
-        opt.textContent = `${ev.homeName} x ${ev.awayName} (${ev.statusDetail})`;
+        opt.textContent = `${ev.homeName} x ${ev.awayName} • ${formatDateBR(formatDateISO(ev.date, TIME_ZONE))} ${formatBrasiliaTime(ev.date)}`;
         eventSelect.appendChild(opt);
       });
 
@@ -1029,6 +1059,9 @@
       fixturesCount.textContent = `${events.length} confronto(s)`;
 
       events.forEach((ev) => {
+        const evDateBRT = formatDateBR(formatDateISO(ev.date, TIME_ZONE));
+        const evTimeBRT = formatBrasiliaTime(ev.date);
+
         const card = document.createElement("div");
         card.className = `fixture-card${ev.id === state.eventId ? " active" : ""}`;
         card.setAttribute("role", "button");
@@ -1036,7 +1069,7 @@
 
         card.innerHTML = `
           <div class="fixture-top">
-            <span>${formatBrasiliaDateTime(ev.date)}</span>
+            <span class="fixture-dt">${evDateBRT} • ${evTimeBRT}</span>
             <span class="fixture-status${ev.isLiveMatch ? " is-live" : ""}">${ev.statusDetail}</span>
           </div>
           <div class="fixture-teams">
@@ -1051,14 +1084,14 @@
           </div>
           <div class="fixture-foot">
             <span>Posse: ${ev.homePoss}% / ${ev.awayPoss}%</span>
-            <span>Ver mapa & stats →</span>
+            <span>Ver stats, gráfico & mapa →</span>
           </div>
         `;
 
         const selectMatch = () => {
           state.eventId = ev.id;
           eventSelect.value = ev.id;
-          renderSelectedEvent(true);
+          renderSelectedEvent();
         };
 
         card.addEventListener("click", selectMatch);
@@ -1158,22 +1191,20 @@
       document.getElementById("pitchZoneLabel").textContent = zoneText;
     }
 
-    function renderSelectedEvent(syncDateFromEvent = true) {
+    function renderSelectedEvent() {
       const ev = state.events.find((e) => e.id === state.eventId) || state.events[0];
       if (!ev) return;
 
       state.eventId = ev.id;
       eventSelect.value = ev.id;
 
-      if (syncDateFromEvent && ev.date) {
-        applyAutomaticDate(formatDateISO(ev.date, TIME_ZONE));
-      } else if (!state.dateISO) {
-        applyAutomaticDate(formatDateISO(new Date()));
-      }
+      const evDateISO = formatDateISO(ev.date, TIME_ZONE);
+      const isTodayEv = evDateISO === state.todayISO;
+      updateTodayBadges(evDateISO, isTodayEv);
 
       document.getElementById("matchLeague").textContent = ev.leagueName;
       document.getElementById("matchTitle").textContent = ev.name;
-      document.getElementById("matchMeta").textContent = `Horário Brasília: ${formatBrasiliaDateTime(ev.date)} • Data Auto: ${formatDateBR(state.dateISO)}`;
+      document.getElementById("matchMeta").textContent = formatBrasiliaFullDateTime(ev.date);
       document.getElementById("matchScore").textContent = ev.score;
       document.getElementById("matchState").textContent = ev.statusDetail;
 
@@ -1222,55 +1253,56 @@
       syncHashUrl();
     }
 
-    async function loadLeagueAndEvents(preferredEventId = "") {
+    async function loadTodayMatches(preferredEventId = "") {
       const leagueObj = SOCCER_LEAGUES.find((l) => l.id === state.leagueId) || SOCCER_LEAGUES[0];
       state.leagueId = leagueObj.id;
-      applyAutomaticDate(formatDateISO(new Date()));
+      state.todayISO = formatDateISO(new Date(), TIME_ZONE);
+      updateTodayBadges(state.todayISO, true);
 
-      setFeedback(`Carregando jogos de futebol de ${leagueObj.label} com data automática...`);
+      setFeedback(`Carregando confrontos de ${leagueObj.label} com datas e horários de Brasília...`);
 
       try {
-        const liveEvents = await fetchEspnEvents(leagueObj);
-        if (liveEvents.length > 0) {
-          state.events = liveEvents;
+        const result = await fetchTodaySoccerEvents(leagueObj, state.todayISO);
+        if (result.events.length > 0) {
+          state.events = result.events;
           state.isLive = true;
           sourceBadge.textContent = "Fonte: ESPN Futebol";
           sourceBadge.className = "badge live";
 
           populateEventSelect(state.events, preferredEventId);
-          const activeEv = state.events.find((e) => e.id === state.eventId) || state.events[0];
-          const eventDateISO = formatDateISO(activeEv.date, TIME_ZONE);
-          applyAutomaticDate(eventDateISO);
-          renderSelectedEvent(false);
-          setFeedback(`Data automática: ${formatDateBR(eventDateISO)} • Clique em qualquer jogo de futebol para ver estatísticas, gráfico e campo.`);
+          renderSelectedEvent();
+          setFeedback(
+            result.isTodaySchedule
+              ? `${state.events.length} confronto(s) de hoje (${formatDateBR(state.todayISO)}) exibidos no horário de Brasília.`
+              : `Sem jogos hoje em ${leagueObj.label}; exibindo ${state.events.length} confronto(s) disponíveis com datas e horários em Brasília.`
+          );
           return;
         }
-        throw new Error("Sem eventos no endpoint");
+        throw new Error("Sem eventos");
       } catch (_err) {
-        const todayISO = formatDateISO(new Date());
-        state.events = buildDemoEvents(leagueObj, todayISO);
+        state.events = buildTodayDemoEvents(leagueObj, state.todayISO);
         state.isLive = false;
         sourceBadge.textContent = "Modo: DEMO Futebol";
         sourceBadge.className = "badge demo";
 
         populateEventSelect(state.events, preferredEventId);
-        renderSelectedEvent(true);
-        setFeedback(`Data automática aplicada (${formatDateBR(todayISO)}) em modo demonstração de futebol.`);
+        renderSelectedEvent();
+        setFeedback(`Exibindo confrontos de ${formatDateBR(state.todayISO)} com horários de Brasília em modo demonstração.`);
       }
     }
 
     leagueSelect.addEventListener("change", () => {
       state.leagueId = leagueSelect.value;
-      loadLeagueAndEvents("");
+      loadTodayMatches("");
     });
 
     eventSelect.addEventListener("change", () => {
       state.eventId = eventSelect.value;
-      renderSelectedEvent(true);
+      renderSelectedEvent();
     });
 
     document.getElementById("refreshBtn").addEventListener("click", () => {
-      loadLeagueAndEvents(state.eventId);
+      loadTodayMatches(state.eventId);
     });
 
     document.getElementById("copyLinkBtn").addEventListener("click", async () => {
@@ -1290,13 +1322,13 @@
         try {
           await navigator.share({
             title: "FELIPE SPORTS ANALYTICS • Futebol",
-            text: currentEv ? `${currentEv.leagueName} — ${currentEv.name}` : "Análise de Futebol",
+            text: currentEv ? `${currentEv.leagueName} — ${currentEv.name} (${formatBrasiliaFullDateTime(currentEv.date)})` : "Análise de Futebol",
             url: shareUrl
           });
           setFeedback("Link compartilhado!");
           return;
         } catch (_e) {
-          // Fallback para copiar caso o utilizador cancele o menu nativo
+          // Fallback para copiar
         }
       }
       try {
@@ -1309,7 +1341,8 @@
 
     (function init() {
       populateLeagues();
-      applyAutomaticDate(formatDateISO(new Date()));
+      state.todayISO = formatDateISO(new Date(), TIME_ZONE);
+      updateTodayBadges(state.todayISO, true);
 
       const hashData = readHashParams();
       if (hashData.league && SOCCER_LEAGUES.some((l) => l.id === hashData.league)) {
@@ -1317,7 +1350,7 @@
       }
       leagueSelect.value = state.leagueId;
 
-      loadLeagueAndEvents(hashData.event || "");
+      loadTodayMatches(hashData.event || "");
     })();
   </script>
 </body>
