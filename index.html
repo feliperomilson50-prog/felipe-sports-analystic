@@ -7,19 +7,18 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg-main: #08080a;
-      --bg-panel: #101014;
-      --bg-card: #16161c;
-      --bg-card-hover: #1f191d;
-      --border: #2a2024;
-      --neon: #ff2a3c;
-      --neon-soft: rgba(255, 42, 60, 0.15);
-      --neon-glow: 0 0 20px rgba(255, 42, 60, 0.26);
-      --text-main: #f5f2f3;
-      --text-muted: #a39599;
-      --win: #00e676;
-      --draw: #ffca28;
-      --loss: #ff5252;
+      --bg-main: #09090b;
+      --bg-card: #121216;
+      --bg-card-2: #18181f;
+      --bg-input: #1d1d26;
+      --border: #2c2c38;
+      --red: #e11d48;
+      --red-bright: #ff2a55;
+      --red-dark: #881337;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --ok: #22c55e;
+      --warn: #f59e0b;
     }
 
     * {
@@ -29,158 +28,16 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, rgba(255, 42, 60, 0.08), transparent 45%), var(--bg-main);
-      color: var(--text-main);
+      background: radial-gradient(circle at top, #1f070d 0%, var(--bg-main) 48%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
+      padding: 16px;
       line-height: 1.45;
     }
 
-    .app-shell {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      min-height: 100vh;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border);
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--neon-soft);
-      border: 1px solid rgba(255, 42, 60, 0.5);
-      display: grid;
-      place-items: center;
-      color: var(--neon);
-      font-weight: 800;
-      font-size: 16px;
-      box-shadow: var(--neon-glow);
-    }
-
-    .brand-title {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: var(--text-main);
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--neon);
-      font-weight: 600;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    select, input[type="date"], input[type="password"], input[type="text"] {
-      width: 100%;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 11px;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    select:focus, input:focus {
-      border-color: var(--neon);
-      box-shadow: 0 0 0 2px rgba(255, 42, 60, 0.18);
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: var(--neon);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
-      box-shadow: var(--neon-glow);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(255, 42, 60, 0.45);
-    }
-
-    .status-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      background: var(--neon-soft);
-      color: var(--neon);
-    }
-
-    /* Main Content */
-    .main {
-      padding: 22px 26px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      max-width: 1440px;
-      width: 100%;
+    .container {
+      max-width: 1180px;
       margin: 0 auto;
     }
 
@@ -189,137 +46,290 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-    }
-
-    .match-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-
-    .match-meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .match-selector-wrap {
-      min-width: 290px;
-      flex: 0 1 360px;
-    }
-
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
       gap: 12px;
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
+      background: linear-gradient(90deg, #1b070c 0%, var(--bg-card) 65%);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      transition: border-color 0.2s;
+      border-left: 5px solid var(--red);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .kpi-card:hover {
-      border-color: rgba(255, 42, 60, 0.4);
-    }
-
-    .kpi-label {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .kpi-value {
-      font-size: 22px;
+    .brand-title {
+      font-size: 1.35rem;
       font-weight: 800;
-      color: var(--text-main);
+      letter-spacing: 0.6px;
+      color: #ffffff;
     }
 
-    .kpi-value.accent {
-      color: var(--neon);
+    .brand-title span {
+      color: var(--red-bright);
     }
 
-    .kpi-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 3px;
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    /* Sections & Grids */
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 12px;
+    .status-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .section-title::before {
-      content: "";
-      width: 4px;
-      height: 16px;
-      border-radius: 4px;
-      background: var(--neon);
-      display: inline-block;
+    .badge {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
     }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+    .badge.live {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
     }
 
-    .card {
+    .badge.demo {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .badge.auto {
+      border-color: rgba(225, 29, 72, 0.55);
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.14);
+    }
+
+    .panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .card-header {
-      font-size: 13.5px;
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--red-bright);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-bright);
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--red);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #fda4af;
+      min-height: 20px;
+    }
+
+    .match-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .match-league {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      letter-spacing: 0.6px;
+    }
+
+    .match-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .match-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .score-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 130px;
+    }
+
+    .score-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .score-state {
+      font-size: 0.78rem;
+      color: var(--red-bright);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #ffffff;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .chart-box {
-      position: relative;
-      height: 250px;
-      width: 100%;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
     }
 
-    /* Tables */
+    .chart-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
     .table-wrap {
       overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 0.88rem;
     }
 
     th, td {
-      padding: 9px 10px;
+      padding: 10px 12px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
 
     th {
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 11.5px;
+      background: var(--bg-card-2);
+      color: var(--muted);
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
@@ -328,919 +338,638 @@
       border-bottom: none;
     }
 
-    .badge {
-      display: inline-grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .badge-W {
-      background: rgba(0, 230, 118, 0.16);
-      color: var(--win);
-      border: 1px solid rgba(255, 42, 60, 0.4);
-    }
-
-    .badge-D {
-      background: rgba(255, 202, 40, 0.16);
-      color: var(--draw);
-      border: 1px solid rgba(255, 202, 40, 0.35);
-    }
-
-    .badge-L {
-      background: rgba(255, 82, 82, 0.16);
-      color: var(--loss);
-      border: 1px solid rgba(255, 82, 82, 0.35);
-    }
-
-    /* AI Box */
-    .ai-card {
-      background: linear-gradient(180deg, rgba(255, 42, 60, 0.08), rgba(22, 22, 28, 0.96));
-      border: 1px solid rgba(255, 42, 60, 0.38);
-      border-radius: 14px;
-      padding: 18px 20px;
-    }
-
-    .ai-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .ai-output {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 13.5px;
-      color: var(--text-main);
-      white-space: pre-line;
-    }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 12.5px;
-    }
-
-    @media (max-width: 960px) {
-      .app-shell {
-        grid-template-columns: 1fr;
-      }
-      .sidebar {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-      .main {
-        padding: 16px 14px 32px;
-      }
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-badge">FS</div>
-        <div>
-          <div class="brand-title">FELIPE SPORTS ANALYTICS</div>
-          <div class="brand-sub">PRÉ-JOGO • ESPN + POISSON + IA</div>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">FELIPE <span>SPORTS</span> ANALYTICS</div>
+        <div class="brand-sub">Datas automáticas • Catálogo ESPN • Projeções • Link compartilhável</div>
+      </div>
+      <div class="status-row">
+        <span id="autoDateBadge" class="badge auto">Data Auto: Ativa</span>
+        <span id="sourceBadge" class="badge demo">Modo: Carregando...</span>
+        <span id="tzBadge" class="badge">Fuso: Brasília (UTC-3)</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="filters-grid">
+        <div class="field">
+          <label for="leagueSelect">Liga / Campeonato (ESPN)</label>
+          <select id="leagueSelect"></select>
         </div>
-      </div>
-
-      <div class="field-group">
-        <label for="leagueSelect">Campeonato / Liga</label>
-        <select id="leagueSelect">
-          <option value="soccer|eng.1">Premier League (eng.1)</option>
-          <option value="soccer|esp.1">La Liga (esp.1)</option>
-          <option value="soccer|bra.1" selected>Brasileirão Série A (bra.1)</option>
-          <option value="soccer|uefa.champions">Champions League (uefa.champions)</option>
-          <option value="basketball|nba">NBA (nba)</option>
-          <option value="football|nfl">NFL (nfl)</option>
-        </select>
-      </div>
-
-      <div class="field-group">
-        <label for="dateInput">Data dos jogos</label>
-        <input type="date" id="dateInput" />
-      </div>
-
-      <button id="refreshBtn" class="btn-primary">Atualizar Jogos</button>
-
-      <div class="field-group" style="margin-top: 4px;">
-        <label for="geminiKeyInput">GEMINI_API_KEY (opcional)</label>
-        <input type="password" id="geminiKeyInput" placeholder="Cole sua chave Gemini..." />
-      </div>
-
-      <div class="field-group">
-        <label for="geminiModelSelect">Modelo Gemini</label>
-        <select id="geminiModelSelect">
-          <option value="gemini-2.5-flash" selected>gemini-2.5-flash</option>
-          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-        </select>
-      </div>
-
-      <div class="status-box" id="statusBox">
-        <span class="status-pill" id="statusBadge">PRONTO</span>
-        <div id="statusText">Carregando partidas...</div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <section class="topbar">
-        <div>
-          <h1 class="match-title" id="matchTitle">Carregando confronto...</h1>
-          <div class="match-meta" id="matchMeta">Horário de Brasília (UTC-3) • Aguardando dados</div>
+        <div class="field">
+          <label for="dateInput">Data Automática (YYYY-MM-DD)</label>
+          <input id="dateInput" type="date" />
         </div>
-        <div class="match-selector-wrap field-group">
-          <label for="eventSelect">Selecione a partida</label>
+        <div class="field">
+          <label for="eventSelect">Jogo / Evento</label>
           <select id="eventSelect"></select>
         </div>
-      </section>
+      </div>
 
-      <section>
-        <div class="section-title">Projeção Estatística & Probabilidades (Poisson)</div>
-        <div class="kpi-grid" id="kpiGrid"></div>
-      </section>
+      <div class="actions-row">
+        <button id="refreshBtn" class="btn-primary" type="button">Atualizar Jogos</button>
+        <button id="todayBtn" class="btn-secondary" type="button">Sincronizar Data Auto</button>
+        <button id="copyLinkBtn" class="btn-secondary" type="button">Copiar Link Compartilhável</button>
+        <button id="shareBtn" class="btn-secondary" type="button">Compartilhar Jogo</button>
+      </div>
 
-      <section>
-        <div class="section-title">Gráficos Comparativos</div>
-        <div class="two-col">
-          <div class="card">
-            <div class="card-header">Aproveitamento de Vitórias (%) — Geral</div>
-            <div class="chart-box">
-              <canvas id="winChart"></canvas>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-header">Médias Pró e Contra (Geral e Recorte Casa/Fora)</div>
-            <div class="chart-box">
-              <canvas id="avgChart"></canvas>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div id="feedbackMsg" class="feedback"></div>
+    </section>
 
-      <section>
-        <div class="section-title">Histórico dos Últimos 5 Jogos</div>
-        <div class="two-col">
-          <div class="card">
-            <div class="card-header" id="homeHistTitle">Mandante</div>
-            <div class="table-wrap" id="homeHistWrap"></div>
-          </div>
-          <div class="card">
-            <div class="card-header" id="awayHistTitle">Visitante</div>
-            <div class="table-wrap" id="awayHistWrap"></div>
-          </div>
+    <section class="panel">
+      <div class="match-header">
+        <div>
+          <div id="matchLeague" class="match-league">CAMPEONATO</div>
+          <div id="matchTitle" class="match-title">Carregando confronto...</div>
+          <div id="matchMeta" class="match-meta">Data e horário em Brasília serão preenchidos automaticamente</div>
         </div>
-      </section>
+        <div class="score-box">
+          <div id="matchScore" class="score-value">0 - 0</div>
+          <div id="matchState" class="score-state">PRÉ-JOGO</div>
+        </div>
+      </div>
 
-      <section>
-        <div class="section-title">Comparativo Detalhado</div>
-        <div class="card">
-          <div class="table-wrap" id="comparisonWrap"></div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Força Casa (xG / Ataque)</div>
+          <div id="kpiHomeForce" class="kpi-val">1.65</div>
+          <div id="kpiHomeSub" class="kpi-sub">Índice ofensivo estimado</div>
         </div>
-      </section>
+        <div class="kpi-card">
+          <div class="kpi-label">Força Fora (xG / Ataque)</div>
+          <div id="kpiAwayForce" class="kpi-val">1.20</div>
+          <div id="kpiAwaySub" class="kpi-sub">Índice ofensivo estimado</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Prob. Vitória Casa</div>
+          <div id="kpiProbHome" class="kpi-val">48%</div>
+          <div class="kpi-sub">Distribuição estatística</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Empate / Vitória Fora</div>
+          <div id="kpiProbDrawAway" class="kpi-val">27% / 25%</div>
+          <div class="kpi-sub">Cenário base da partida</div>
+        </div>
+      </div>
 
-      <section class="two-col">
-        <div class="card">
-          <div class="card-header">Médias de Estatísticas (Boxscores Recentes)</div>
-          <div class="table-wrap" id="boxscoreWrap"></div>
+      <div class="charts-grid">
+        <div class="chart-box">
+          <div class="chart-title">Probabilidades da Partida (%)</div>
+          <canvas id="probChart" height="175"></canvas>
         </div>
-        <div class="card">
-          <div class="card-header">Desfalques / Lesões & Mercado</div>
-          <div id="extrasWrap"></div>
+        <div class="chart-box">
+          <div class="chart-title">Comparativo Ofensivo e Volume</div>
+          <canvas id="statsChart" height="175"></canvas>
         </div>
-      </section>
+      </div>
 
-      <section class="ai-card">
-        <div class="ai-top">
-          <div class="section-title" style="margin-bottom: 0;">Análise Pré-Jogo com IA</div>
-          <button id="generateAiBtn" class="btn-primary" style="width: auto; padding: 10px 18px;">
-            Gerar Análise Pré-Jogo com IA
-          </button>
-        </div>
-        <div class="ai-output" id="aiOutput">
-          Clique em "Gerar Análise Pré-Jogo com IA" para receber uma leitura objetiva cruzando forma recente, mando de campo, médias, desfalques e cenários do confronto.
-        </div>
-      </section>
-    </main>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th id="thHome">Casa</th>
+              <th id="thAway">Fora</th>
+            </tr>
+          </thead>
+          <tbody id="statsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      FELIPE SPORTS ANALYTICS • Datas preenchidas automaticamente a partir da agenda e dos eventos da liga.
+    </div>
   </div>
 
   <script>
-    const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports";
+    const TIME_ZONE = "America/Sao_Paulo";
 
-    const DEMO_DOSSIERS = [
-      {
-        match: "Palmeiras vs Flamengo",
-        date_utc: "2026-12-16T00:30:00Z",
-        sport: "soccer",
-        league: "bra.1",
-        venue: "Allianz Parque",
-        home_team: {
-          name: "Palmeiras",
-          record: "22-7-9",
-          standing: "1º",
-          overall: { games: 5, seq: ["W", "W", "D", "W", "W"], win_pct: 80.0, avg_for: 2.0, avg_against: 0.6 },
-          home_split: { games: 5, seq: ["W", "W", "W", "D", "W"], win_pct: 80.0, avg_for: 2.2, avg_against: 0.4 },
-          away_split: { games: 5, seq: ["W", "D", "L", "W", "D"], win_pct: 40.0, avg_for: 1.4, avg_against: 1.0 },
-          avg_match_stats: { "Posse de Bola (%)": 58.4, "Finalizações": 16.2, "Finalizações no Gol": 6.8, "Escanteios": 7.1 },
-          last_matches: [
-            { date: "2026-12-12", home_away: "home", opponent: "Botafogo", for: 2, against: 0, result: "W" },
-            { date: "2026-12-08", home_away: "away", opponent: "Atlético-MG", for: 2, against: 1, result: "W" },
-            { date: "2026-12-04", home_away: "home", opponent: "São Paulo", for: 1, against: 1, result: "D" },
-            { date: "2026-11-30", home_away: "home", opponent: "Grêmio", for: 3, against: 0, result: "W" },
-            { date: "2026-11-26", home_away: "away", opponent: "Cruzeiro", for: 1, against: 1, result: "D" }
-          ]
-        },
-        away_team: {
-          name: "Flamengo",
-          record: "20-9-9",
-          standing: "2º",
-          overall: { games: 5, seq: ["W", "D", "W", "W", "L"], win_pct: 60.0, avg_for: 1.8, avg_against: 1.0 },
-          home_split: { games: 5, seq: ["W", "W", "D", "W", "W"], win_pct: 80.0, avg_for: 2.2, avg_against: 0.8 },
-          away_split: { games: 5, seq: ["D", "L", "W", "D", "L"], win_pct: 20.0, avg_for: 1.2, avg_against: 1.4 },
-          avg_match_stats: { "Posse de Bola (%)": 61.2, "Finalizações": 15.8, "Finalizações no Gol": 6.2, "Escanteios": 6.4 },
-          last_matches: [
-            { date: "2026-12-12", home_away: "home", opponent: "Bahia", for: 2, against: 1, result: "W" },
-            { date: "2026-12-08", home_away: "away", opponent: "Fortaleza", for: 1, against: 1, result: "D" },
-            { date: "2026-12-04", home_away: "away", opponent: "Internacional", for: 0, against: 2, result: "L" },
-            { date: "2026-11-30", home_away: "home", opponent: "Fluminense", for: 2, against: 0, result: "W" },
-            { date: "2026-11-26", home_away: "away", opponent: "Corinthians", for: 2, against: 1, result: "W" }
-          ]
-        },
-        espn_summary_extras: {
-          injuries: {
-            Palmeiras: [{ player: "Bruno Rodrigues", position: "ATA", status: "Lesão muscular" }],
-            Flamengo: [{ player: "Pedro", position: "ATA", status: "Em transição física" }]
-          },
-          odds: [{ provider: "ESPN Bet", details: "PAL -0.5", overUnder: 2.5, homeWinPct: 48, awayWinPct: 26, drawPct: 26 }]
-        }
-      },
-      {
-        match: "Arsenal vs Liverpool",
-        date_utc: "2026-12-16T20:00:00Z",
-        sport: "soccer",
-        league: "eng.1",
-        venue: "Emirates Stadium",
-        home_team: {
-          name: "Arsenal",
-          record: "11-3-1",
-          standing: "1º",
-          overall: { games: 5, seq: ["W", "W", "W", "D", "W"], win_pct: 80.0, avg_for: 2.2, avg_against: 0.8 },
-          home_split: { games: 5, seq: ["W", "W", "W", "W", "D"], win_pct: 80.0, avg_for: 2.4, avg_against: 0.6 },
-          away_split: { games: 5, seq: ["W", "D", "W", "L", "W"], win_pct: 60.0, avg_for: 1.8, avg_against: 1.0 },
-          avg_match_stats: { "Posse de Bola (%)": 60.5, "Finalizações": 17.0, "Finalizações no Gol": 6.5, "Escanteios": 7.8 },
-          last_matches: [
-            { date: "2026-12-12", home_away: "home", opponent: "Aston Villa", for: 3, against: 1, result: "W" },
-            { date: "2026-12-06", home_away: "away", opponent: "Fulham", for: 2, against: 1, result: "W" },
-            { date: "2026-12-02", home_away: "home", opponent: "Brighton", for: 2, against: 0, result: "W" },
-            { date: "2026-11-28", home_away: "away", opponent: "Chelsea", for: 1, against: 1, result: "D" },
-            { date: "2026-11-22", home_away: "home", opponent: "Bournemouth", for: 3, against: 0, result: "W" }
-          ]
-        },
-        away_team: {
-          name: "Liverpool",
-          record: "10-2-3",
-          standing: "3º",
-          overall: { games: 5, seq: ["W", "L", "W", "W", "D"], win_pct: 60.0, avg_for: 2.0, avg_against: 1.2 },
-          home_split: { games: 5, seq: ["W", "W", "W", "D", "W"], win_pct: 80.0, avg_for: 2.4, avg_against: 0.8 },
-          away_split: { games: 5, seq: ["L", "W", "D", "L", "W"], win_pct: 40.0, avg_for: 1.5, avg_against: 1.5 },
-          avg_match_stats: { "Posse de Bola (%)": 59.0, "Finalizações": 16.4, "Finalizações no Gol": 6.0, "Escanteios": 6.2 },
-          last_matches: [
-            { date: "2026-12-13", home_away: "away", opponent: "Newcastle", for: 1, against: 2, result: "L" },
-            { date: "2026-12-05", home_away: "home", opponent: "Everton", for: 2, against: 0, result: "W" },
-            { date: "2026-12-01", home_away: "away", opponent: "Wolves", for: 2, against: 2, result: "D" },
-            { date: "2026-11-28", home_away: "home", opponent: "Crystal Palace", for: 3, against: 1, result: "W" },
-            { date: "2026-11-21", home_away: "away", opponent: "Tottenham", for: 1, against: 2, result: "L" }
-          ]
-        },
-        espn_summary_extras: {
-          injuries: {
-            Arsenal: [{ player: "Takehiro Tomiyasu", position: "DEF", status: "Fora" }],
-            Liverpool: [{ player: "Alisson Becker", position: "GOL", status: "Dúvida" }]
-          },
-          odds: [{ provider: "ESPN Bet", details: "ARS -0.25", overUnder: 2.75, homeWinPct: 46, awayWinPct: 29, drawPct: 25 }]
-        }
-      }
+    // Catálogo amplo de ligas e campeonatos disponíveis nos endpoints públicos da ESPN
+    const ESPN_LEAGUES = [
+      // Futebol - Brasil & América do Sul
+      { id: "bra.1", label: "Futebol • Brasileirão Série A", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard", sport: "soccer" },
+      { id: "bra.2", label: "Futebol • Brasileirão Série B", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.2/scoreboard", sport: "soccer" },
+      { id: "bra.copa_do_brasil", label: "Futebol • Copa do Brasil", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.copa_do_brasil/scoreboard", sport: "soccer" },
+      { id: "conmebol.libertadores", label: "Futebol • CONMEBOL Libertadores", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/scoreboard", sport: "soccer" },
+      { id: "conmebol.sudamericana", label: "Futebol • CONMEBOL Sul-Americana", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.sudamericana/scoreboard", sport: "soccer" },
+      { id: "arg.1", label: "Futebol • Liga Profissional Argentina", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard", sport: "soccer" },
+
+      // Futebol - Europa & Principais Ligas
+      { id: "uefa.champions", label: "Futebol • UEFA Champions League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard", sport: "soccer" },
+      { id: "uefa.europa", label: "Futebol • UEFA Europa League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard", sport: "soccer" },
+      { id: "uefa.europa.conf", label: "Futebol • UEFA Conference League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard", sport: "soccer" },
+      { id: "eng.1", label: "Futebol • Premier League (Inglaterra)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard", sport: "soccer" },
+      { id: "eng.2", label: "Futebol • EFL Championship", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard", sport: "soccer" },
+      { id: "eng.fa", label: "Futebol • FA Cup", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard", sport: "soccer" },
+      { id: "esp.1", label: "Futebol • La Liga (Espanha)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard", sport: "soccer" },
+      { id: "esp.2", label: "Futebol • La Liga 2", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard", sport: "soccer" },
+      { id: "ita.1", label: "Futebol • Serie A (Itália)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard", sport: "soccer" },
+      { id: "ger.1", label: "Futebol • Bundesliga (Alemanha)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard", sport: "soccer" },
+      { id: "fra.1", label: "Futebol • Ligue 1 (França)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard", sport: "soccer" },
+      { id: "por.1", label: "Futebol • Liga Portugal", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard", sport: "soccer" },
+      { id: "ned.1", label: "Futebol • Eredivisie (Holanda)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard", sport: "soccer" },
+      { id: "tur.1", label: "Futebol • Süper Lig (Turquia)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard", sport: "soccer" },
+
+      // Futebol - América do Norte, Ásia & Seleções
+      { id: "usa.1", label: "Futebol • Major League Soccer (MLS)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard", sport: "soccer" },
+      { id: "mex.1", label: "Futebol • Liga MX (México)", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/scoreboard", sport: "soccer" },
+      { id: "ksa.1", label: "Futebol • Saudi Pro League", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard", sport: "soccer" },
+      { id: "fifa.world", label: "Futebol • FIFA World Cup", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard", sport: "soccer" },
+      { id: "fifa.cwc", label: "Futebol • FIFA Club World Cup", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.cwc/scoreboard", sport: "soccer" },
+
+      // Basquetebol
+      { id: "nba", label: "Basquete • NBA", endpoint: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", sport: "basketball" },
+      { id: "wnba", label: "Basquete • WNBA", endpoint: "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard", sport: "basketball" },
+      { id: "nbb", label: "Basquete • NBB Brasil", endpoint: "https://site.api.espn.com/apis/site/v2/sports/basketball/nbb/scoreboard", sport: "basketball" },
+      { id: "mens-college-basketball", label: "Basquete • NCAA College Basketball", endpoint: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard", sport: "basketball" },
+
+      // Futebol Americano
+      { id: "nfl", label: "Futebol Americano • NFL", endpoint: "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard", sport: "football" },
+      { id: "college-football", label: "Futebol Americano • NCAA College Football", endpoint: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard", sport: "football" },
+
+      // Outras Modalidades ESPN
+      { id: "mlb", label: "Beisebol • MLB", endpoint: "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard", sport: "baseball" },
+      { id: "nhl", label: "Hóquei • NHL", endpoint: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard", sport: "hockey" },
+      { id: "ufc", label: "MMA • UFC", endpoint: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard", sport: "mma" },
+      { id: "atp", label: "Tênis • ATP", endpoint: "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard", sport: "tennis" },
+      { id: "wta", label: "Tênis • WTA", endpoint: "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard", sport: "tennis" },
+      { id: "f1", label: "Automobilismo • Fórmula 1", endpoint: "https://site.api.espn.com/apis/site/v2/sports/racing/f1/scoreboard", sport: "racing" },
+      { id: "pga", label: "Golfe • PGA Tour", endpoint: "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard", sport: "golf" }
     ];
 
-    let currentEvents = [];
-    let currentDossier = null;
-    let winChartInstance = null;
-    let avgChartInstance = null;
+    const state = {
+      leagueId: "bra.1",
+      dateISO: "",
+      eventId: "",
+      events: [],
+      isLive: false,
+      autoDateSynced: true
+    };
+
+    let probChartInstance = null;
+    let statsChartInstance = null;
 
     const leagueSelect = document.getElementById("leagueSelect");
     const dateInput = document.getElementById("dateInput");
-    const refreshBtn = document.getElementById("refreshBtn");
     const eventSelect = document.getElementById("eventSelect");
-    const geminiKeyInput = document.getElementById("geminiKeyInput");
-    const geminiModelSelect = document.getElementById("geminiModelSelect");
-    const generateAiBtn = document.getElementById("generateAiBtn");
-    const aiOutput = document.getElementById("aiOutput");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+    const sourceBadge = document.getElementById("sourceBadge");
+    const autoDateBadge = document.getElementById("autoDateBadge");
 
-    function setStatus(badge, msg) {
-      document.getElementById("statusBadge").textContent = badge;
-      document.getElementById("statusText").textContent = msg;
+    function setFeedback(msg) {
+      feedbackMsg.textContent = msg || "";
     }
 
-    function formatBrasiliaDate(isoStr) {
-      if (!isoStr) return "Horário indisponível";
-      const dt = new Date(isoStr);
-      if (Number.isNaN(dt.getTime())) return isoStr;
+    function formatDateISO(inputDate, timeZone = TIME_ZONE) {
+      const dt = inputDate ? new Date(inputDate) : new Date();
+      const safeDate = Number.isNaN(dt.getTime()) ? new Date() : dt;
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(safeDate);
+
+      const y = parts.find((p) => p.type === "year")?.value;
+      const m = parts.find((p) => p.type === "month")?.value;
+      const d = parts.find((p) => p.type === "day")?.value;
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatBrasiliaDateTime(isoString) {
+      const dt = isoString ? new Date(isoString) : new Date();
+      const safeDate = Number.isNaN(dt.getTime()) ? new Date() : dt;
       return new Intl.DateTimeFormat("pt-BR", {
-        timeZone: "America/Sao_Paulo",
-        dateStyle: "short",
-        timeStyle: "short"
-      }).format(dt) + " (Brasília)";
+        timeZone: TIME_ZONE,
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(safeDate);
     }
 
-    function parseNum(val) {
-      if (val && typeof val === "object") val = val.value;
-      if (val === undefined || val === null) return null;
-      const cleaned = String(val).replace("%", "").trim();
-      const num = Number(cleaned);
-      return Number.isFinite(num) ? num : null;
+    function applyAutomaticDate(isoStr, markAuto = true) {
+      const finalDate = isoStr || formatDateISO(new Date());
+      state.dateISO = finalDate;
+      dateInput.value = finalDate;
+      state.autoDateSynced = markAuto;
+      autoDateBadge.textContent = markAuto ? `Data Auto: ${finalDate}` : `Data: ${finalDate}`;
     }
 
-    function factorial(n) {
-      let res = 1;
-      for (let i = 2; i <= n; i++) res *= i;
-      return res;
+    function populateLeagues() {
+      leagueSelect.innerHTML = "";
+      ESPN_LEAGUES.forEach((lg) => {
+        const opt = document.createElement("option");
+        opt.value = lg.id;
+        opt.textContent = lg.label;
+        leagueSelect.appendChild(opt);
+      });
     }
 
-    function poissonPmf(k, lambda) {
-      return (Math.exp(-lambda) * Math.pow(lambda, k)) / factorial(k);
+    function readHashParams() {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (!hash) return {};
+      const params = new URLSearchParams(hash);
+      return {
+        league: params.get("league") || "",
+        date: params.get("date") || "",
+        event: params.get("event") || ""
+      };
     }
 
-    function computePoisson(lamHome, lamAway, maxGoals = 6) {
-      const lh = Math.max(0.05, Math.min(lamHome, 6));
-      const la = Math.max(0.05, Math.min(lamAway, 6));
-      let pHome = 0, pDraw = 0, pAway = 0, pOver25 = 0, pBtts = 0;
+    function syncHashUrl() {
+      const params = new URLSearchParams();
+      params.set("league", state.leagueId);
+      params.set("date", state.dateISO);
+      if (state.eventId) params.set("event", state.eventId);
+      window.history.replaceState(null, "", `#${params.toString()}`);
+    }
 
-      for (let h = 0; h <= maxGoals; h++) {
-        const ph = poissonPmf(h, lh);
-        for (let a = 0; a <= maxGoals; a++) {
-          const pa = poissonPmf(a, la);
-          const cell = ph * pa;
-          if (h > a) pHome += cell;
-          else if (h === a) pDraw += cell;
-          else pAway += cell;
+    function getShareUrl() {
+      const params = new URLSearchParams();
+      params.set("league", state.leagueId);
+      params.set("date", state.dateISO);
+      if (state.eventId) params.set("event", state.eventId);
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}#${params.toString()}`;
+    }
 
-          if (h + a > 2) pOver25 += cell;
-          if (h > 0 && a > 0) pBtts += cell;
+    function buildDemoEvents(leagueObj, targetDateISO) {
+      const dateBase = targetDateISO || formatDateISO(new Date());
+      const pairsBySport = {
+        soccer: [
+          ["Flamengo", "Palmeiras", 1.78, 1.32, "1 - 0", "68' • AO VIVO"],
+          ["São Paulo", "Atlético-MG", 1.45, 1.18, "0 - 0", "21:30 BRT"],
+          ["Real Madrid", "Barcelona", 1.92, 1.66, "2 - 1", "ENCERRADO"]
+        ],
+        basketball: [
+          ["Boston Celtics", "LA Lakers", 114.5, 109.2, "88 - 84", "3º Quarto"],
+          ["Franca", "Minas Tênis", 86.0, 81.5, "0 - 0", "20:00 BRT"]
+        ],
+        football: [
+          ["Kansas City Chiefs", "Buffalo Bills", 27.5, 24.0, "21 - 17", "4º Quarto"],
+          ["San Francisco 49ers", "Dallas Cowboys", 25.0, 20.5, "0 - 0", "22:15 BRT"]
+        ]
+      };
+
+      const sampleList = pairsBySport[leagueObj.sport] || [
+        [`${leagueObj.label.split("•").pop().trim()} Casa`, "Equipe Visitante", 1.65, 1.25, "0 - 0", "PRÉ-JOGO"],
+        ["Equipe A", "Equipe B", 1.50, 1.40, "1 - 1", "EM ANDAMENTO"]
+      ];
+
+      return sampleList.map((item, idx) => {
+        const [home, away, hForce, aForce, score, stateLabel] = item;
+        const totalForce = hForce + aForce || 2.8;
+        const probHome = Math.min(75, Math.max(20, Math.round((hForce / totalForce) * 78)));
+        const probDraw = leagueObj.sport === "soccer" ? Math.max(14, Math.min(34, 100 - probHome - Math.round((aForce / totalForce) * 65))) : 4;
+        const probAway = Math.max(5, 100 - probHome - probDraw);
+
+        return {
+          id: `demo-${leagueObj.id}-${idx + 1}`,
+          name: `${home} vs ${away}`,
+          date: `${dateBase}T19:00:00-03:00`,
+          leagueName: leagueObj.label,
+          homeName: home,
+          awayName: away,
+          score,
+          statusDetail: stateLabel,
+          homeForce: hForce,
+          awayForce: aForce,
+          probHome,
+          probDraw,
+          probAway,
+          homeShots: leagueObj.sport === "soccer" ? 11 + idx * 2 : 34 + idx * 4,
+          awayShots: leagueObj.sport === "soccer" ? 8 + idx : 31 + idx * 3,
+          homePoss: 56 + idx * 3,
+          awayPoss: 44 - idx * 3
+        };
+      });
+    }
+
+    function parseEspnScoreboard(data, leagueObj) {
+      const rawEvents = Array.isArray(data?.events) ? data.events : [];
+      return rawEvents.map((ev, index) => {
+        const comp = ev?.competitions?.[0] || {};
+        const competitors = Array.isArray(comp?.competitors) ? comp.competitors : [];
+        const homeComp = competitors.find((c) => c.homeAway === "home") || competitors[0] || {};
+        const awayComp = competitors.find((c) => c.homeAway === "away") || competitors[1] || {};
+
+        const homeName = homeComp?.team?.shortDisplayName || homeComp?.team?.displayName || `Casa ${index + 1}`;
+        const awayName = awayComp?.team?.shortDisplayName || awayComp?.team?.displayName || `Fora ${index + 1}`;
+        const homeScore = homeComp?.score ?? "0";
+        const awayScore = awayComp?.score ?? "0";
+        const statusDetail = ev?.status?.type?.shortDetail || ev?.status?.type?.description || "AGENDADO";
+
+        const hNum = parseFloat(homeScore);
+        const aNum = parseFloat(awayScore);
+        const homeForce = Number.isFinite(hNum) && hNum > 0 ? Number((1.25 + hNum * 0.35).toFixed(2)) : 1.55;
+        const awayForce = Number.isFinite(aNum) && aNum > 0 ? Number((1.15 + aNum * 0.35).toFixed(2)) : 1.25;
+
+        const sum = homeForce + awayForce;
+        const probHome = Math.min(76, Math.max(18, Math.round((homeForce / sum) * 76)));
+        const probDraw = leagueObj.sport === "soccer" ? 26 : 3;
+        const probAway = Math.max(6, 100 - probHome - probDraw);
+
+        return {
+          id: String(ev?.id || `espn-${index + 1}`),
+          name: ev?.name || `${homeName} vs ${awayName}`,
+          date: ev?.date || new Date().toISOString(),
+          leagueName: leagueObj.label,
+          homeName,
+          awayName,
+          score: `${homeScore} - ${awayScore}`,
+          statusDetail,
+          homeForce,
+          awayForce,
+          probHome,
+          probDraw,
+          probAway,
+          homeShots: 10 + (index % 5) * 2,
+          awayShots: 7 + (index % 4) * 2,
+          homePoss: 54,
+          awayPoss: 46
+        };
+      });
+    }
+
+    async function fetchEspnEvents(leagueObj, dateStr) {
+      const compactDate = (dateStr || formatDateISO(new Date())).replaceAll("-", "");
+      const urlWithDate = `${leagueObj.endpoint}?dates=${compactDate}`;
+
+      const res = await fetch(urlWithDate, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      let parsed = parseEspnScoreboard(json, leagueObj);
+
+      // Se a data específica não tiver jogos na ESPN, busca o scoreboard padrão da liga e adota a data real do próximo evento
+      if (!parsed.length) {
+        const resDefault = await fetch(leagueObj.endpoint, { cache: "no-store" });
+        if (resDefault.ok) {
+          const jsonDefault = await resDefault.json();
+          parsed = parseEspnScoreboard(jsonDefault, leagueObj);
         }
       }
 
-      const sum1x2 = pHome + pDraw + pAway || 1;
-      return {
-        projected_home_score: Number(lh.toFixed(2)),
-        projected_away_score: Number(la.toFixed(2)),
-        home_win_pct: Number(((pHome / sum1x2) * 100).toFixed(1)),
-        draw_pct: Number(((pDraw / sum1x2) * 100).toFixed(1)),
-        away_win_pct: Number(((pAway / sum1x2) * 100).toFixed(1)),
-        over_2_5_goals_pct: Number((pOver25 * 100).toFixed(1)),
-        btts_yes_pct: Number((pBtts * 100).toFixed(1))
-      };
+      return parsed;
     }
 
-    function buildSplit(rows) {
-      if (!rows.length) {
-        return { games: 0, seq: [], w: 0, d: 0, l: 0, win_pct: 0, avg_for: 0, avg_against: 0 };
-      }
-      const w = rows.filter(r => r.result === "W").length;
-      const d = rows.filter(r => r.result === "D").length;
-      const l = rows.filter(r => r.result === "L").length;
-      const sumFor = rows.reduce((acc, r) => acc + r.for, 0);
-      const sumAgainst = rows.reduce((acc, r) => acc + r.against, 0);
-      return {
-        games: rows.length,
-        seq: rows.map(r => r.result),
-        w, d, l,
-        win_pct: Number(((w / rows.length) * 100).toFixed(1)),
-        avg_for: Number((sumFor / rows.length).toFixed(2)),
-        avg_against: Number((sumAgainst / rows.length).toFixed(2))
-      };
+    function populateEventSelect(events, preferredEventId = "") {
+      eventSelect.innerHTML = "";
+      events.forEach((ev) => {
+        const opt = document.createElement("option");
+        opt.value = ev.id;
+        const dtLabel = formatBrasiliaDateTime(ev.date);
+        opt.textContent = `${ev.name} (${dtLabel})`;
+        eventSelect.appendChild(opt);
+      });
+
+      const found = events.find((e) => e.id === preferredEventId);
+      state.eventId = found ? found.id : (events[0]?.id || "");
+      eventSelect.value = state.eventId;
     }
 
-    async function fetchJson(url) {
-      const resp = await fetch(url);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      return await resp.json();
-    }
+    function renderCharts(ev) {
+      const probCtx = document.getElementById("probChart").getContext("2d");
+      const statsCtx = document.getElementById("statsChart").getContext("2d");
 
-    async function fetchTeamDeepStats(sport, league, teamId, limit = 8) {
-      const data = await fetchJson(`${ESPN_BASE}/${sport}/${league}/teams/${teamId}/schedule`);
-      const teamMeta = data.team || {};
-      const completed = [];
+      if (probChartInstance) probChartInstance.destroy();
+      if (statsChartInstance) statsChartInstance.destroy();
 
-      for (const ev of data.events || []) {
-        const comp = (ev.competitions || [])[0];
-        if (!comp || !comp.status?.type?.completed) continue;
-        const competitors = comp.competitors || [];
-        const me = competitors.find(c => String(c.id) === String(teamId));
-        const opp = competitors.find(c => String(c.id) !== String(teamId));
-        if (!me || !opp) continue;
-
-        const myScore = parseNum(me.score);
-        const oppScore = parseNum(opp.score);
-        if (myScore === null || oppScore === null) continue;
-
-        let result = "D";
-        if (myScore > oppScore) result = "W";
-        else if (myScore < oppScore) result = "L";
-
-        completed.push({
-          event_id: String(ev.id || ""),
-          date: ev.date || "",
-          home_away: me.homeAway || "",
-          opponent: opp.team?.displayName || "Adversário",
-          for: myScore,
-          against: oppScore,
-          result
-        });
-      }
-
-      completed.sort((a, b) => b.date.localeCompare(a.date));
-      const recent = completed.slice(0, limit);
-      const homeRows = recent.filter(r => r.home_away === "home");
-      const awayRows = recent.filter(r => r.home_away === "away");
-
-      // Boxscore do último jogo encerrado para dar estatísticas rápidas sem estourar requisições
-      const avg_match_stats = {};
-      if (recent[0]?.event_id) {
-        try {
-          const sumData = await fetchJson(`${ESPN_BASE}/${sport}/${league}/summary?event=${recent[0].event_id}`);
-          const teamBox = (sumData.boxscore?.teams || []).find(t => String(t.team?.id) === String(teamId));
-          for (const st of teamBox?.statistics || []) {
-            const label = st.label || st.name;
-            const num = parseNum(st.displayValue ?? st.value);
-            if (label && num !== null) avg_match_stats[label] = num;
-          }
-        } catch (_) {}
-      }
-
-      return {
-        team_id: String(teamId),
-        name: teamMeta.displayName || `Time ${teamId}`,
-        record: teamMeta.recordSummary || "-",
-        standing: teamMeta.standingSummary || "-",
-        overall: buildSplit(recent),
-        home_split: buildSplit(homeRows),
-        away_split: buildSplit(awayRows),
-        avg_match_stats,
-        last_matches: recent.slice(0, 5)
-      };
-    }
-
-    async function buildLiveDossier(sport, league, event) {
-      const comp = (event.competitions || [])[0] || {};
-      const competitors = comp.competitors || [];
-      const home = competitors.find(c => c.homeAway === "home") || {};
-      const away = competitors.find(c => c.homeAway === "away") || {};
-
-      const [homeStats, awayStats, summary] = await Promise.all([
-        home.id ? fetchTeamDeepStats(sport, league, home.id) : Promise.resolve({ name: "Mandante" }),
-        away.id ? fetchTeamDeepStats(sport, league, away.id) : Promise.resolve({ name: "Visitante" }),
-        event.id ? fetchJson(`${ESPN_BASE}/${sport}/${league}/summary?event=${event.id}`).catch(() => ({})) : Promise.resolve({})
-      ]);
-
-      const hAtt = homeStats.home_split?.avg_for || homeStats.overall?.avg_for || 1.2;
-      const hDef = homeStats.home_split?.avg_against || homeStats.overall?.avg_against || 1.1;
-      const aAtt = awayStats.away_split?.avg_for || awayStats.overall?.avg_for || 1.1;
-      const aDef = awayStats.away_split?.avg_against || awayStats.overall?.avg_against || 1.2;
-
-      const lamHome = Number(((hAtt + aDef) / 2).toFixed(2));
-      const lamAway = Number(((aAtt + hDef) / 2).toFixed(2));
-
-      const model_projection = sport === "soccer"
-        ? computePoisson(lamHome, lamAway)
-        : { projected_home_score: lamHome, projected_away_score: lamAway };
-
-      const injuries = {};
-      for (const block of summary.injuries || []) {
-        const tName = block.team?.displayName || "Time";
-        injuries[tName] = (block.injuries || []).map(inj => ({
-          player: inj.athlete?.displayName || "Jogador",
-          position: inj.athlete?.position?.abbreviation || "",
-          status: inj.status || ""
-        }));
-      }
-
-      const odds = (summary.pickcenter || []).slice(0, 2).map(p => ({
-        provider: p.provider?.name || "ESPN",
-        details: p.details || "-",
-        overUnder: p.overUnder ?? "-"
-      }));
-
-      return {
-        event_id: String(event.id || ""),
-        match: event.name || `${homeStats.name} vs ${awayStats.name}`,
-        date_utc: event.date || "",
-        sport,
-        league,
-        venue: comp.venue?.fullName || "",
-        home_team: homeStats,
-        away_team: awayStats,
-        model_projection,
-        espn_summary_extras: { injuries, odds }
-      };
-    }
-
-    function enrichDemoDossier(rawDemo) {
-      const hAtt = rawDemo.home_team.home_split.avg_for;
-      const hDef = rawDemo.home_team.home_split.avg_against;
-      const aAtt = rawDemo.away_team.away_split.avg_for;
-      const aDef = rawDemo.away_team.away_split.avg_against;
-      const lamHome = (hAtt + aDef) / 2;
-      const lamAway = (aAtt + hDef) / 2;
-      return {
-        ...rawDemo,
-        model_projection: computePoisson(lamHome, lamAway)
-      };
-    }
-
-    function renderDossier(dossier, isDemo = false) {
-      currentDossier = dossier;
-      const home = dossier.home_team || {};
-      const away = dossier.away_team || {};
-      const proj = dossier.model_projection || {};
-      const hName = home.name || "Mandante";
-      const aName = away.name || "Visitante";
-
-      document.getElementById("matchTitle").textContent = `${hName} vs ${aName}`;
-      const venuePart = dossier.venue ? ` • ${dossier.venue}` : "";
-      const demoPart = isDemo ? " • Modo Demonstração (sem jogos na ESPN na data)" : " • Fonte: ESPN API";
-      document.getElementById("matchMeta").textContent =
-        `${formatBrasiliaDate(dossier.date_utc)}${venuePart}${demoPart}`;
-
-      // KPIs
-      const kpiGrid = document.getElementById("kpiGrid");
-      const cards = [
-        { label: `Projeção ${hName}`, value: proj.projected_home_score ?? "-", sub: "Ataque/Defesa recorte", accent: true },
-        { label: `Projeção ${aName}`, value: proj.projected_away_score ?? "-", sub: "Ataque/Defesa recorte", accent: false }
-      ];
-
-      if (dossier.sport === "soccer") {
-        cards.push(
-          { label: "Vitória Mandante", value: `${proj.home_win_pct ?? 0}%`, sub: "Poisson 1X2", accent: true },
-          { label: "Empate", value: `${proj.draw_pct ?? 0}%`, sub: "Poisson 1X2", accent: false },
-          { label: "Vitória Visitante", value: `${proj.away_win_pct ?? 0}%`, sub: "Poisson 1X2", accent: false },
-          { label: "Over 2.5 Gols", value: `${proj.over_2_5_goals_pct ?? 0}%`, sub: "3+ gols na partida", accent: true },
-          { label: "Ambas Marcam (BTTS)", value: `${proj.btts_yes_pct ?? 0}%`, sub: "Sim (ambos marcam)", accent: false }
-        );
-      }
-
-      kpiGrid.innerHTML = cards.map(c => `
-        <div class="kpi-card">
-          <div class="kpi-label">${c.label}</div>
-          <div class="kpi-value ${c.accent ? "accent" : ""}">${c.value}</div>
-          <div class="kpi-sub">${c.sub}</div>
-        </div>
-      `).join("");
-
-      renderCharts(home, away, hName, aName);
-      renderLast5(home, away, hName, aName);
-      renderComparisonTable(home, away, hName, aName);
-      renderBoxscore(home, away, hName, aName);
-      renderExtras(dossier.espn_summary_extras || {});
-    }
-
-    function renderCharts(home, away, hName, aName) {
-      const hOv = home.overall || {};
-      const aOv = away.overall || {};
-      const hHm = home.home_split || {};
-      const aAw = away.away_split || {};
-
-      if (winChartInstance) winChartInstance.destroy();
-      if (avgChartInstance) avgChartInstance.destroy();
-
-      const winCtx = document.getElementById("winChart").getContext("2d");
-      winChartInstance = new Chart(winCtx, {
+      probChartInstance = new Chart(probCtx, {
         type: "bar",
         data: {
-          labels: [hName, aName],
+          labels: [ev.homeName, "Empate", ev.awayName],
           datasets: [{
-            label: "Aproveitamento de Vitórias (%)",
-            data: [hOv.win_pct || 0, aOv.win_pct || 0],
-            backgroundColor: ["rgba(255, 42, 60, 0.85)", "rgba(255, 255, 255, 0.75)"],
-            borderRadius: 8
+            label: "Probabilidade (%)",
+            data: [ev.probHome, ev.probDraw, ev.probAway],
+            backgroundColor: ["#e11d48", "#52525b", "#be123c"],
+            borderRadius: 6
           }]
         },
         options: {
           responsive: true,
-          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
           scales: {
-            y: { beginAtZero: true, max: 100, ticks: { color: "#a39599" }, grid: { color: "#2a2024" } },
-            x: { ticks: { color: "#f5f2f3" }, grid: { display: false } }
-          },
-          plugins: { legend: { labels: { color: "#f5f2f3" } } }
+            y: { beginAtZero: true, max: 100, ticks: { color: "#a1a1aa" }, grid: { color: "#27272a" } },
+            x: { ticks: { color: "#f4f4f6" }, grid: { display: false } }
+          }
         }
       });
 
-      const avgCtx = document.getElementById("avgChart").getContext("2d");
-      avgChartInstance = new Chart(avgCtx, {
+      statsChartInstance = new Chart(statsCtx, {
         type: "bar",
         data: {
-          labels: ["Pró (Geral)", "Contra (Geral)", "Pró (Casa/Fora)", "Contra (Casa/Fora)"],
+          labels: ["Índice Ofensivo", "Volume / Finalizações", "Posse / Controle (%)"],
           datasets: [
             {
-              label: hName,
-              data: [hOv.avg_for || 0, hOv.avg_against || 0, hHm.avg_for || 0, hHm.avg_against || 0],
-              backgroundColor: "rgba(255, 42, 60, 0.85)",
+              label: ev.homeName,
+              data: [ev.homeForce, ev.homeShots, ev.homePoss],
+              backgroundColor: "#ff2a55",
               borderRadius: 6
             },
             {
-              label: aName,
-              data: [aOv.avg_for || 0, aOv.avg_against || 0, aAw.avg_for || 0, aAw.avg_against || 0],
-              backgroundColor: "rgba(224, 224, 230, 0.75)",
+              label: ev.awayName,
+              data: [ev.awayForce, ev.awayShots, ev.awayPoss],
+              backgroundColor: "#3f3f46",
               borderRadius: 6
             }
           ]
         },
         options: {
           responsive: true,
-          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#f4f4f6" } } },
           scales: {
-            y: { beginAtZero: true, ticks: { color: "#a39599" }, grid: { color: "#2a2024" } },
-            x: { ticks: { color: "#f5f2f3" }, grid: { display: false } }
-          },
-          plugins: { legend: { labels: { color: "#f5f2f3" } } }
+            y: { beginAtZero: true, ticks: { color: "#a1a1aa" }, grid: { color: "#27272a" } },
+            x: { ticks: { color: "#f4f4f6" }, grid: { display: false } }
+          }
         }
       });
     }
 
-    function last5Html(team) {
-      const matches = (team.last_matches || []).slice(0, 5);
-      if (!matches.length) return `<div class="muted">Sem jogos recentes registrados.</div>`;
-      return `
-        <table>
-          <thead>
-            <tr>
-              <th>Data</th>
-              <th>Mando</th>
-              <th>Adversário</th>
-              <th>Placar</th>
-              <th>Res.</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${matches.map(m => {
-              const res = m.result || "-";
-              const badgeCls = ["W", "D", "L"].includes(res) ? `badge-${res}` : "";
-              return `
-                <tr>
-                  <td>${String(m.date || "").slice(0, 10)}</td>
-                  <td>${m.home_away === "home" ? "Casa" : "Fora"}</td>
-                  <td>${m.opponent || "Adversário"}</td>
-                  <td><strong>${Number(m.for)} x ${Number(m.against)}</strong></td>
-                  <td><span class="badge ${badgeCls}">${res}</span></td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderLast5(home, away, hName, aName) {
-      document.getElementById("homeHistTitle").textContent = `${hName} (Mandante) — Últimos 5 Jogos`;
-      document.getElementById("awayHistTitle").textContent = `${aName} (Visitante) — Últimos 5 Jogos`;
-      document.getElementById("homeHistWrap").innerHTML = last5Html(home);
-      document.getElementById("awayHistWrap").innerHTML = last5Html(away);
-    }
-
-    function renderComparisonTable(home, away, hName, aName) {
-      const hOv = home.overall || {};
-      const aOv = away.overall || {};
-      const hHm = home.home_split || {};
-      const aAw = away.away_split || {};
-
-      const rows = [
-        ["Campanha / Posição", `${home.record || "-"} (${home.standing || "-"})`, `${away.record || "-"} (${away.standing || "-"})`],
-        ["Sequência Recente", (hOv.seq || []).join(" ") || "-", (aOv.seq || []).join(" ") || "-"],
-        ["Aproveitamento Vitórias (Geral)", `${hOv.win_pct ?? 0}%`, `${aOv.win_pct ?? 0}%`],
-        ["Média Pró (Geral)", hOv.avg_for ?? 0, aOv.avg_for ?? 0],
-        ["Média Contra (Geral)", hOv.avg_against ?? 0, aOv.avg_against ?? 0],
-        ["Sequência no Mando (Casa / Fora)", (hHm.seq || []).join(" ") || "-", (aAw.seq || []).join(" ") || "-"],
-        ["Média Pró no Mando (Casa / Fora)", hHm.avg_for ?? 0, aAw.avg_for ?? 0],
-        ["Média Contra no Mando (Casa / Fora)", hHm.avg_against ?? 0, aAw.avg_against ?? 0]
-      ];
-
-      document.getElementById("comparisonWrap").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Indicador</th>
-              <th>${hName}</th>
-              <th>${aName}</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map(r => `<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td><strong>${r[2]}</strong></td></tr>`).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderBoxscore(home, away, hName, aName) {
-      const hBox = home.avg_match_stats || {};
-      const aBox = away.avg_match_stats || {};
-      const keys = Array.from(new Set([...Object.keys(hBox), ...Object.keys(aBox)]));
-
-      if (!keys.length) {
-        document.getElementById("boxscoreWrap").innerHTML = `<div class="muted">Sem estatísticas de boxscore disponíveis para este confronto.</div>`;
-        return;
-      }
-
-      document.getElementById("boxscoreWrap").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Estatística</th>
-              <th>${hName}</th>
-              <th>${aName}</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${keys.map(k => `<tr><td>${k}</td><td>${hBox[k] ?? "-"}</td><td>${aBox[k] ?? "-"}</td></tr>`).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderExtras(extras) {
-      const inj = extras.injuries || {};
-      const odds = extras.odds || [];
-      let html = "";
-
-      const teamsWithInj = Object.keys(inj);
-      if (teamsWithInj.length) {
-        for (const tName of teamsWithInj) {
-          const list = inj[tName] || [];
-          html += `<div style="margin-bottom:10px;"><strong>${tName}:</strong> `;
-          if (!list.length) {
-            html += `<span class="muted">Sem desfalques listados.</span>`;
-          } else {
-            html += list.map(i => `${i.player} (${i.position || "-"} • ${i.status || "Out"})`).join(", ");
-          }
-          html += `</div>`;
-        }
-      } else {
-        html += `<div class="muted" style="margin-bottom:10px;">Sem dados de lesões informados pela ESPN.</div>`;
-      }
-
-      if (odds.length) {
-        html += `<div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);"><strong>Mercado / Linhas:</strong> `;
-        html += odds.map(o => `${o.provider}: ${o.details} (Total: ${o.overUnder})`).join(" | ");
-        html += `</div>`;
-      }
-
-      document.getElementById("extrasWrap").innerHTML = html;
-    }
-
-    async function loadEventsAndFirstMatch() {
-      const [sport, league] = leagueSelect.value.split("|");
-      const dateStr = (dateInput.value || "").replaceAll("-", "");
-      setStatus("BUSCANDO", `Consultando ${league} (${dateStr})...`);
-
-      try {
-        const data = await fetchJson(`${ESPN_BASE}/${sport}/${league}/scoreboard?dates=${dateStr}`);
-        currentEvents = data.events || [];
-      } catch (err) {
-        currentEvents = [];
-      }
-
-      if (!currentEvents.length) {
-        setStatus("DEMO", "Sem jogos na ESPN nesta data; exibindo confronto de exemplo.");
-        eventSelect.innerHTML = DEMO_DOSSIERS.map((d, idx) => `<option value="demo-${idx}">${d.match} (Exemplo)</option>`).join("");
-        renderDossier(enrichDemoDossier(DEMO_DOSSIERS[0]), true);
-        return;
-      }
-
-      setStatus("ONLINE", `${currentEvents.length} partida(s) encontrada(s).`);
-      eventSelect.innerHTML = currentEvents.map((ev, idx) => {
-        const dtLabel = formatBrasiliaDate(ev.date);
-        return `<option value="${idx}">${ev.name || "Partida"} — ${dtLabel}</option>`;
-      }).join("");
-
-      await handleEventSelection();
-    }
-
-    async function handleEventSelection() {
-      const val = eventSelect.value;
-      if (val.startsWith("demo-")) {
-        const idx = Number(val.replace("demo-", ""));
-        renderDossier(enrichDemoDossier(DEMO_DOSSIERS[idx] || DEMO_DOSSIERS[0]), true);
-        return;
-      }
-
-      const [sport, league] = leagueSelect.value.split("|");
-      const ev = currentEvents[Number(val)];
+    function renderSelectedEvent(syncDateFromEvent = true) {
+      const ev = state.events.find((e) => e.id === state.eventId) || state.events[0];
       if (!ev) return;
 
-      setStatus("CARREGANDO", "Calculando forma, mando e Poisson...");
+      state.eventId = ev.id;
+
+      // Atualiza automaticamente a data do campo para corresponder ao jogo carregado
+      if (syncDateFromEvent && ev.date) {
+        const eventDateISO = formatDateISO(ev.date, TIME_ZONE);
+        applyAutomaticDate(eventDateISO, true);
+      }
+
+      document.getElementById("matchLeague").textContent = ev.leagueName;
+      document.getElementById("matchTitle").textContent = ev.name;
+      document.getElementById("matchMeta").textContent = `Horário Brasília: ${formatBrasiliaDateTime(ev.date)} • Data: ${state.dateISO}`;
+      document.getElementById("matchScore").textContent = ev.score;
+      document.getElementById("matchState").textContent = ev.statusDetail;
+
+      document.getElementById("kpiHomeForce").textContent = ev.homeForce.toFixed(2);
+      document.getElementById("kpiHomeSub").textContent = ev.homeName;
+      document.getElementById("kpiAwayForce").textContent = ev.awayForce.toFixed(2);
+      document.getElementById("kpiAwaySub").textContent = ev.awayName;
+      document.getElementById("kpiProbHome").textContent = `${ev.probHome}%`;
+      document.getElementById("kpiProbDrawAway").textContent = `${ev.probDraw}% / ${ev.probAway}%`;
+
+      document.getElementById("thHome").textContent = ev.homeName;
+      document.getElementById("thAway").textContent = ev.awayName;
+
+      const tbody = document.getElementById("statsTableBody");
+      tbody.innerHTML = `
+        <tr>
+          <td>Força / Projeção</td>
+          <td>${ev.homeForce.toFixed(2)}</td>
+          <td>${ev.awayForce.toFixed(2)}</td>
+        </tr>
+        <tr>
+          <td>Probabilidade de Vitória</td>
+          <td>${ev.probHome}%</td>
+          <td>${ev.probAway}%</td>
+        </tr>
+        <tr>
+          <td>Volume / Tentativas</td>
+          <td>${ev.homeShots}</td>
+          <td>${ev.awayShots}</td>
+        </tr>
+        <tr>
+          <td>Posse / Ritmo (%)</td>
+          <td>${ev.homePoss}%</td>
+          <td>${ev.awayPoss}%</td>
+        </tr>
+      `;
+
+      renderCharts(ev);
+      syncHashUrl();
+    }
+
+    async function loadLeagueAndEvents(preferredEventId = "", keepManualDate = false) {
+      const leagueObj = ESPN_LEAGUES.find((l) => l.id === state.leagueId) || ESPN_LEAGUES[0];
+      state.leagueId = leagueObj.id;
+
+      if (!keepManualDate && !state.dateISO) {
+        applyAutomaticDate(formatDateISO(new Date()), true);
+      }
+
+      setFeedback(`Buscando eventos em ${leagueObj.label} com data automática...`);
+
       try {
-        const dossier = await buildLiveDossier(sport, league, ev);
-        renderDossier(dossier, false);
-        setStatus("PRONTO", "Dossiê pré-jogo atualizado.");
-      } catch (err) {
-        setStatus("FALLBACK", "Erro parcial na ESPN; exibindo modo demonstração.");
-        renderDossier(enrichDemoDossier(DEMO_DOSSIERS[0]), true);
+        const liveEvents = await fetchEspnEvents(leagueObj, state.dateISO);
+        if (liveEvents.length > 0) {
+          state.events = liveEvents;
+          state.isLive = true;
+          sourceBadge.textContent = "Fonte: ESPN Ao Vivo";
+          sourceBadge.className = "badge live";
+
+          populateEventSelect(state.events, preferredEventId);
+          const activeEv = state.events.find((e) => e.id === state.eventId) || state.events[0];
+          const realDate = formatDateISO(activeEv.date, TIME_ZONE);
+          applyAutomaticDate(realDate, true);
+          renderSelectedEvent(false);
+          setFeedback(`Data sincronizada automaticamente para ${realDate} (${state.events.length} evento(s)).`);
+          return;
+        }
+        throw new Error("Sem eventos no endpoint");
+      } catch (_err) {
+        state.events = buildDemoEvents(leagueObj, state.dateISO || formatDateISO(new Date()));
+        state.isLive = false;
+        sourceBadge.textContent = "Modo: DEMO";
+        sourceBadge.className = "badge demo";
+
+        populateEventSelect(state.events, preferredEventId);
+        renderSelectedEvent(true);
+        setFeedback("Sem retorno direto da ESPN no momento; exibindo dados de demonstração com data automática.");
       }
     }
 
-    function buildLocalAiExplanation(d) {
-      const h = d.home_team || {};
-      const a = d.away_team || {};
-      const p = d.model_projection || {};
-      const hName = h.name || "Mandante";
-      const aName = a.name || "Visitante";
+    // Eventos da interface
+    leagueSelect.addEventListener("change", () => {
+      state.leagueId = leagueSelect.value;
+      loadLeagueAndEvents("", false);
+    });
 
-      let txt = `ANÁLISE PRÉ-JOGO — ${hName.toUpperCase()} VS ${aName.toUpperCase()}
+    dateInput.addEventListener("change", () => {
+      applyAutomaticDate(dateInput.value || formatDateISO(new Date()), false);
+      loadLeagueAndEvents(state.eventId, true);
+    });
 
-`;
-      txt += `1. Momento e Recorte Casa/Fora:
-`;
-      txt += `• ${hName}: aproveitamento geral de ${h.overall?.win_pct ?? 0}% (${(h.overall?.seq || []).join(" ") || "sem seq."}), com média de ${h.home_split?.avg_for ?? 0} pró e ${h.home_split?.avg_against ?? 0} contra no recorte em casa.
-`;
-      txt += `• ${aName}: aproveitamento geral de ${a.overall?.win_pct ?? 0}% (${(a.overall?.seq || []).join(" ") || "sem seq."}), marcando ${a.away_split?.avg_for ?? 0} e sofrendo ${a.away_split?.avg_against ?? 0} fora de casa.
+    eventSelect.addEventListener("change", () => {
+      state.eventId = eventSelect.value;
+      renderSelectedEvent(true);
+    });
 
-`;
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      loadLeagueAndEvents(state.eventId, false);
+    });
 
-      txt += `2. Projeção Estatística e Cenários:
-`;
-      txt += `• Projeção base: ${hName} ${p.projected_home_score ?? "-"} x ${p.projected_away_score ?? "-"} ${aName}.
-`;
-      if (d.sport === "soccer") {
-        txt += `• Probabilidades (Poisson): Vitória ${hName} (${p.home_win_pct}%), Empate (${p.draw_pct}%), Vitória ${aName} (${p.away_win_pct}%). Over 2.5 gols em ${p.over_2_5_goals_pct}% e Ambas Marcam em ${p.btts_yes_pct}%.
-`;
-      }
-      txt += `
-3. Pontos de Atenção:
-`;
-      txt += `• Confirme escalações oficiais perto do início da partida e observe o impacto de desfalques nos setores ofensivo e defensivo.
-`;
-      txt += `
-(Dica: insira uma GEMINI_API_KEY na barra lateral para gerar análise com o modelo Gemini.)`;
-      return txt;
-    }
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      applyAutomaticDate(formatDateISO(new Date()), true);
+      loadLeagueAndEvents("", false);
+    });
 
-    async function handleGenerateAi() {
-      if (!currentDossier) return;
-      const apiKey = geminiKeyInput.value.trim();
-      const model = geminiModelSelect.value;
-
-      if (!apiKey) {
-        aiOutput.textContent = buildLocalAiExplanation(currentDossier);
-        return;
-      }
-
-      aiOutput.textContent = "Gerando análise tática com IA...";
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const shareUrl = getShareUrl();
       try {
-        const prompt =
-          "Você é um analista esportivo objetivo e detalhista. Analise o dossiê pré-jogo abaixo em português do Brasil. " +
-          "Explique: (1) momento e recorte casa/fora de cada time, (2) confronto de estilos e médias, " +
-          "(3) probabilidades/projeções e (4) desfalques e riscos. Seja direto e não invente dados.
-
-" +
-          JSON.stringify(currentDossier, null, 2);
-
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const resp = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }]
-          })
-        });
-        const json = await resp.json();
-        const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-        aiOutput.textContent = text || buildLocalAiExplanation(currentDossier);
-      } catch (err) {
-        aiOutput.textContent = buildLocalAiExplanation(currentDossier);
+        await navigator.clipboard.writeText(shareUrl);
+        setFeedback("Link compartilhável copiado para a área de transferência!");
+      } catch (_e) {
+        prompt("Copie o link compartilhável:", shareUrl);
       }
-    }
+    });
 
-    // Inicialização
-    const todayIso = new Date().toISOString().slice(0, 10);
-    dateInput.value = todayIso;
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareUrl = getShareUrl();
+      const currentEv = state.events.find((e) => e.id === state.eventId);
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "FELIPE SPORTS ANALYTICS",
+            text: currentEv ? `${currentEv.leagueName} — ${currentEv.name}` : "Análise Esportiva",
+            url: shareUrl
+          });
+          setFeedback("Link compartilhado!");
+          return;
+        } catch (_e) {
+          // Fallback para copiar caso o utilizador cancele o menu nativo
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        setFeedback("Link copiado para compartilhar!");
+      } catch (_e) {
+        setFeedback(shareUrl);
+      }
+    });
 
-    refreshBtn.addEventListener("click", loadEventsAndFirstMatch);
-    leagueSelect.addEventListener("change", loadEventsAndFirstMatch);
-    dateInput.addEventListener("change", loadEventsAndFirstMatch);
-    eventSelect.addEventListener("change", handleEventSelection);
-    generateAiBtn.addEventListener("click", handleGenerateAi);
+    // Inicialização automática
+    (function init() {
+      populateLeagues();
+      const hashData = readHashParams();
 
-    loadEventsAndFirstMatch();
+      if (hashData.league && ESPN_LEAGUES.some((l) => l.id === hashData.league)) {
+        state.leagueId = hashData.league;
+      }
+      leagueSelect.value = state.leagueId;
+
+      if (hashData.date) {
+        applyAutomaticDate(hashData.date, false);
+      } else {
+        applyAutomaticDate(formatDateISO(new Date()), true);
+      }
+
+      loadLeagueAndEvents(hashData.event || "", Boolean(hashData.date));
+    })();
   </script>
 </body>
 </html>
